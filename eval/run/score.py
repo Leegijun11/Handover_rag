@@ -46,7 +46,20 @@ def summarize_run(rows: list[dict], questions: dict) -> dict:
     }
 
 
-def retrieval_diagnostics(rows: list[dict], questions: dict) -> dict:
+def id_prefix(evidence_id: str) -> str:
+    return evidence_id.split("-", 1)[0]  # pr, disc, minutes, doc
+
+
+def to_documents(row: dict, records: dict) -> dict:
+    """조각 ID를 문서 ID로 바꾼다 (다른 회사 자료: 정답이 문서 단위). 순서와 개수는 유지한다."""
+    document = lambda i: records[i]["meta"].get("doc_id", i)
+    changed = {**row, "cited": [document(i) for i in row["cited"]]}
+    if "retrieved" in row:
+        changed["retrieved"] = [document(i) for i in row["retrieved"]]
+    return changed
+
+
+def retrieval_diagnostics(rows: list[dict], questions: dict, source_of=id_prefix) -> dict:
     answerable = [r for r in rows if questions[r["id"]]["answerable"]]
     result = {}
     for k in HIT_KS:
@@ -58,7 +71,6 @@ def retrieval_diagnostics(rows: list[dict], questions: dict) -> dict:
             recalls.append(len(found) / len(gold))
         result[f"hit@{k}"] = mean(hits)
         result[f"recall@{k}"] = mean(recalls)
-    source_of = lambda evidence_id: evidence_id.split("-", 1)[0]  # pr, disc, minutes, doc
     share = defaultdict(int)
     for r in rows:
         for evidence_id in r["retrieved"][: config.BASELINE_TOP_K]:
@@ -91,7 +103,7 @@ def average(items: list):
 def judge_prompt(question: dict, answer: str, records: dict) -> str:
     parts = [f"Question:\n{question['question']}", f"Reference answer:\n{question['reference_answer']}"]
     gold = question["gold_evidence"]
-    if len(gold) >= 3:  # 목록형: 참고 답안만으로는 항목을 알 수 없어 근거의 첫 줄을 함께 준다
+    if len(gold) >= 3 and question.get("reference_items", True):  # 목록형: 근거의 첫 줄을 함께 준다
         parts.append("Reference items:\n" + "\n".join(f"- {records[g]['text'].splitlines()[0]}" for g in gold))
     parts.append(f"Chatbot answer:\n{answer}")
     return "\n\n".join(parts)
@@ -156,8 +168,14 @@ def main() -> None:
     parser.add_argument("--split", choices=list(config.QUESTION_FILES), default="dev")
     parser.add_argument("--no-judge", action="store_true")
     args = parser.parse_args()
+    config.select_corpus(config.corpus_of(args.split))
     records = config.load_records()
     questions = {q["id"]: q for q in config.load_questions(args.split)}
+    by_document = config.corpus_of(args.split) == "company"
+    source_of = id_prefix
+    if by_document:
+        sources = {r["meta"]["doc_id"]: r["source"] for r in records.values()}
+        source_of = sources.__getitem__
     cache = None if args.no_judge else JudgeCache()
 
     graded: dict[str, list[list[dict]]] = {}
@@ -169,6 +187,8 @@ def main() -> None:
             raise SystemExit(f"{path.name}: 문항이 모자라거나 남습니다 ({len(rows)}/{len(expected)}). run.py를 다시 실행하세요.")
         for row in rows:
             row["correct"] = grade(row, questions[row["id"]], records, cache, f"{args.split}/{path.stem}")
+        if by_document:
+            rows = [to_documents(row, records) for row in rows]
         graded.setdefault(name, []).append(rows)
         print(f"채점: {path.name}", flush=True)
     if not graded:
@@ -201,7 +221,7 @@ def main() -> None:
             if subset[0]:
                 entry["groups"][label] = aggregate(subset, questions)
         if "retrieved" in runs[0][0]:
-            entry["retrieval"] = average([retrieval_diagnostics(rows, questions) for rows in runs])
+            entry["retrieval"] = average([retrieval_diagnostics(rows, questions, source_of) for rows in runs])
         entry["per_question"] = {
             r["id"]: [{"answered": x["answered"], "correct": x["correct"], "cited": x["cited"]}
                       for rows in runs for x in rows if x["id"] == r["id"]]

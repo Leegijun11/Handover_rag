@@ -101,7 +101,9 @@ def query_vectors(questions: list[str]) -> dict[str, list[float]]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--estimate", action="store_true")
+    parser.add_argument("--corpus", choices=list(config.CORPORA), default="python")
     args = parser.parse_args()
+    config.select_corpus(args.corpus)
     if args.estimate:
         records = config.load_records()
         characters = sum(len(r["text"]) for r in records.values())

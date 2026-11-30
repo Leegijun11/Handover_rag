@@ -110,6 +110,7 @@ def main() -> None:
     if args.split in config.PROTECTED_SPLITS and not args.allow_final:
         raise SystemExit(f"'{args.split}'는 구성을 확정한 뒤에만 실행합니다. 정말이면 --allow-final")
 
+    config.select_corpus(config.corpus_of(args.split))
     records = config.load_records()
     questions = config.load_questions(args.split)
     retrieved = retrieve(args.configs, questions, records)

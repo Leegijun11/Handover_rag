@@ -12,8 +12,25 @@ QUESTION_FILES = {
     "dev": EVAL_DIR / "questions" / "questions.jsonl",
     "final": EVAL_DIR / "questions" / "questions.jsonl",
     "unseen": EVAL_DIR / "questions" / "unseen.jsonl",
+    "company": EVAL_DIR / "data" / "external" / "enterpriserag" / "questions.jsonl",
 }
-PROTECTED_SPLITS = {"final", "unseen"}  # --allow-final 없이는 실행하지 않는다
+PROTECTED_SPLITS = {"final", "unseen", "company"}  # --allow-final 없이는 실행하지 않는다
+
+# 자료 묶음(corpus): split "company"만 다른 회사 자료를 쓴다
+CORPORA = {
+    "python": (RECORDS_PATH, INDEX_DIR),
+    "company": (EVAL_DIR / "data" / "external" / "enterpriserag" / "records.jsonl",
+                EVAL_DIR / "data" / "external" / "enterpriserag" / "index"),
+}
+
+
+def corpus_of(split: str) -> str:
+    return "company" if split == "company" else "python"
+
+
+def select_corpus(name: str) -> None:
+    global RECORDS_PATH, INDEX_DIR
+    RECORDS_PATH, INDEX_DIR = CORPORA[name]
 
 EMBEDDING_MODEL = "text-embedding-3-small"
 ANSWER_MODEL = "gpt-4o-mini"

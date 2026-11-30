@@ -3,3 +3,4 @@ openai==3.8.0
 python-dotenv==1.2.3
 numpy==2.5.5
 rank-bm25==0.2.2
+pyarrow==26.0.1
