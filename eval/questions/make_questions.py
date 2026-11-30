@@ -65,8 +65,8 @@ RAW = [
     ("pr_content", "What extra sentence was added when the no-force-push advice became linkable?", ["pr-1687"], "'When the PR is merged, everything will be squashed into a single commit.'"),
     ("pr_content", "Why did a PR change link texts to page titles in the core developer pages?", ["pr-1532"], "To avoid 'Duplicate explicit target name' warnings caused by repeated 'here' links"),
     # ---- PR 목록 (정답 근거를 스크립트로 계산) ----
-    ("pr_list", "Which devguide PRs bumped the Sphinx requirement to an 8.x version?", sphinx_8, "All PRs titled 'Update sphinx requirement ... to ~=8.x' (computed)"),
-    ("pr_list", "Which PRs opened in 2026 added a person to the core-team list?", core_team_adds, "PRs from 2026 whose title adds a person to core-team / core-team.csv (computed)"),
+    ("list", "Which devguide PRs bumped the Sphinx requirement to an 8.x version?", sphinx_8, "All PRs titled 'Update sphinx requirement ... to ~=8.x' (computed)"),
+    ("list", "Which PRs opened in 2026 added a person to the core-team list?", core_team_adds, "PRs from 2026 whose title adds a person to core-team / core-team.csv (computed)"),
     # ---- 회의록 ----
     ("minutes", "On which date did the Steering Council accept the Python Configuration C API proposal?", ["minutes-2024-08-28"], "2024-08-28 (PEP 741)"),
     ("minutes", "What did the Steering Council note about Python 3.13 RC3 and the incremental garbage collector in early October 2024?", ["minutes-2024-10-02"], "RC3 was released with the incremental GC rolled back"),
@@ -75,7 +75,7 @@ RAW = [
     ("minutes", "What did the Developer in Residence report about required PR reviews at the end of October 2024?", ["minutes-2024-10-30"], "Required reviews for PRs were implemented but not disruptive; the 'Do not merge' check was renamed; ARM runners were being added"),
     ("minutes", "Who wrote the July 2024 Steering Council update as Communications Liaison?", ["minutes-2024-07-31"], "Velda Kiara"),
     ("minutes", "How many people applied for the part-time note-taking job the Steering Council advertised in early 2024?", ["minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"], "At least 20"),
-    ("minutes_list", "In which 2024 Steering Council meeting notes was PEP 667 discussed?", pep667_2024, "All 2024 minutes records that mention PEP 667 (computed)"),
+    ("list", "In which 2024 Steering Council meeting notes was PEP 667 discussed?", pep667_2024, "All 2024 minutes records that mention PEP 667 (computed)"),
     # ---- PEP 메타 (헤더) ----
     ("pep_meta", "Who is the 3.14 release manager and author of the Python 3.14 release schedule PEP?", ["doc-pep-0745-c01"], "Hugo van Kemenade (PEP 745)"),
     ("pep_meta", "What is the status of the proposal to add Py_OMIT_LEGACY_API to the C API, and who wrote it?", ["doc-pep-0743-c01"], "Rejected; Victor Stinner and Petr Viktorin (PEP 743)"),
@@ -110,13 +110,88 @@ RAW = [
     ("unanswerable", "Who reviewed and approved the OpenSSL version bump PR in the devguide?", [], "Not in the corpus (reviews were not collected)"),
 ]
 
+SC_Q1 = "minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"
+SC_Q2 = "minutes-2024-01-02-03-january-through-march-2024-sc-update-c02"
+SC_Q2B = "minutes-2024-04-05-06-april-through-june-19-2024-steering-coun-c01"
+
+# 2차 보강: 여러 자료를 걸치는 질문, 회의록, PR, 토론, PEP 헤더, 답 없음
+RAW2 = [
+    # ---- 여러 자료를 걸치는 질문 (자료끼리 실제로 링크된 경우만) ----
+    ("multi", "Early in 2024 the Steering Council rejected a proposal that would let modules define attribute-setting hooks. Who authored it and what is its status?", [SC_Q1, "doc-pep-0726-c01"], "Sergey B Kirpichev; Rejected (PEP 726)"),
+    ("multi", "Which Android-support PEP did the Steering Council accept in early 2024, and who wrote it?", [SC_Q2, "doc-pep-0738-c01"], "Malcolm Smith (PEP 738)"),
+    ("multi", "The Steering Council deferred a multiple-interpreters PEP in early 2024 and asked for a PyPI module first. Who authored it and what is its status now?", [SC_Q2, "doc-pep-0734-c01"], "Eric Snow; Final (PEP 734)"),
+    ("multi", "Who authored the TypeIs type-narrowing PEP that the Steering Council accepted on the Typing Council's recommendation?", [SC_Q2, "doc-pep-0742-c01"], "Jelle Zijlstra (PEP 742)"),
+    ("multi", "What happened to the proof-of-concept contributor's guide PR, and who started the Discourse thread about refactoring the devguide into a contribution guide?", ["pr-1388", "disc-63409-1"], "PR #1388 by willingc was closed on 2024-10-10; the thread was started by nedbat"),
+    ("multi", "Who asked to take over as coordinator of the Marathi translation, and which PR updated the owner links afterwards?", ["pr-1889", "disc-108673-1"], "satvikmudgal proposed it; PR #1889 by sanketgarade (merged 2026-08-21)"),
+    ("multi", "Which PR added Telugu to the table of translations, and in which discussion was that translation being prepared?", ["pr-1978", "disc-110085-9"], "PR #1978 by divya0795; the 'Telugu Translation for Python Documentation' thread"),
+    ("multi", "What did the Editorial Board decide about function signatures in the style guide, and which PR recorded the decision?", ["pr-1344", "disc-81003-1"], "Signatures in the docs should show slash and star where needed; PR #1344 by nedbat"),
+    ("multi", "Who are the first listed authors of the PEP behind the 'T-Strings doc' thread?", ["disc-93654-1", "doc-pep-0750-c01"], "Jim Baker, Guido van Rossum, Paul Everitt, Koudai Aono, Lysandros Nikolaou and others (PEP 750, Template Strings)"),
+    ("multi", "What does the PEP mentioned in the math documentation thread propose, and what is its status?", ["disc-93166-1", "doc-pep-0791-c01"], "PEP 791 adds a math.integer submodule for integer-specific functions; Final"),
+    # ---- 회의록 ----
+    ("minutes", "What did the Steering Council conclude about the calendar versioning PEP in mid October 2024?", ["minutes-2024-10-16", "minutes-2024-10-23"], "Opinions were mixed with no community consensus, so the decision was deferred to the next Steering Council (PEP 2026)"),
+    ("minutes", "Which venue did the Steering Council decide to go ahead with for the 2025 Core Developer Sprint in mid October 2024?", ["minutes-2024-10-16"], "Arm's offer to host in Cambridge UK"),
+    ("minutes", "How secure did the Steering Council consider Developer in Residence funding at the start of September 2024?", ["minutes-2024-09-04"], "Funding appeared secure for the near future"),
+    ("minutes", "What change to code review for core developers did the Steering Council discuss on 4 September 2024?", ["minutes-2024-09-04"], "Mandatory core developer PR reviews, starting with new features only"),
+    ("minutes", "What did the Steering Council decide in October 2024 about removing commit rights from inactive core developers?", ["minutes-2024-10-16"], "Defer the discussion to the next Steering Council to avoid confusion with the upcoming elections"),
+    ("minutes", "Which PEP did the Steering Council accept in its April to June 2024 update after much discussion, and why?", [SC_Q2B], "PEP 667 (Consistent views of namespaces); the alternatives were considered worse in the long run"),
+    ("minutes", "What did the Steering Council decide about the Python configuration C API PEP in its April to June 2024 update?", [SC_Q2B], "Postpone it until Python 3.14 (PEP 741)"),
+    # ---- PR ----
+    ("pr_fact", "What is the status of the PR adding guidance for coordinating work on an issue, and who opened it?", ["pr-1980"], "Open; opened by iamnicocr"),
+    ("pr_content", "Why did a late 2026 PR add instructions about the Co-authored-by commit trailer for coding agents?", ["pr-1987"], "Co-authored-by should credit a real person, not AI tools; added to the CPython AGENTS.md and the devguide AI tools section (Mariatta, open)"),
+    ("pr_content", "How did the PR revising the 'Backporting merged changes' guide propose to change it?", ["pr-1819"], "Expand the instructions focusing on cherry-picker instead of full manual git steps, and link it from the failed-backport template (StanFromIreland)"),
+    ("pr_content", "What duplication did the PR consolidating interactive prompt guidance remove?", ["pr-1924"], "The guidance lived in two places without cross-links; the style guide keeps it and the markup section links to it"),
+    ("pr_fact", "Was the PR documenting --with-openssl-rpath=auto for Unix builds merged, and who wrote it?", ["pr-1731"], "No, it was closed on 2026-04-20; written by Vikash-Kumar-23"),
+    ("pr_content", "Why did the PR adding a note about abbreviations to the style guide start as a draft?", ["pr-1844"], "It conflicted with PR #1828, which was already approved and should merge first (sirosen)"),
+    ("pr_content", "What problem on Ubuntu 24.04 did a 2026 PR fix in the source-package setup instructions?", ["pr-1885"], "/etc/apt/sources.list is only a stub there because sources moved to /etc/apt/sources.list.d/ubuntu.sources (deb822 format)"),
+    ("pr_content", "What did the PR simplifying the landing page for new contributors change?", ["pr-1827"], "Removed the redundant intermediate 'Contributing' title and reflowed the introduction to be more encouraging (StanFromIreland)"),
+    ("pr_content", "Which PR restructured the devguide index page to be more introductory and what moved to the bottom?", ["pr-1748"], "PR #1748; less relevant sections such as alternative implementations were moved to the bottom and the version section stub removed"),
+    ("pr_content", "What did the sanitizer documentation PR remove and why?", ["pr-1926"], "The long Clang setup instructions; the devguide is not the place for them and the information is readily available"),
+    ("pr_content", "Why did a PR recommend anonymous hyperlinks in the RST markup guidance?", ["pr-1709"], "To avoid clashes in target names, using a double trailing underscore (hugovk)"),
+    ("pr_fact", "Who changed the EBNF abbreviation to PEG in the devguide and was it merged?", ["pr-1639"], "nybblista; merged on 2025-08-17"),
+    ("pr_content", "What did the PR about the Discourse category for repository addition discussions suggest, and why?", ["pr-1934"], "Switch from the Committers category, which is restricted to core team members, to Core Development (StanFromIreland, open)"),
+    ("pr_fact", "What did the PR about the garbage collector design doc link propose, and what was its outcome?", ["pr-1424"], "It proposed linking to the latest dev version instead of the fixed 3.8 docs; it was closed without merge"),
+    ("pr_content", "What guidance did the 2024 PR on compiler warning tracking add to the devguide?", ["pr-1364"], "How to remediate failures of the new compiler warning tracking tooling in CPython CI, as new security-related warnings are introduced (nohlson, merged 2024-08-24)"),
+    ("pr_fact", "What happened to the PR proposing guidance on using the configure cache -C for faster rebuilds?", ["pr-1518"], "It was closed on the day it was opened (2025-02-20); written by RSzipper"),
+    # ---- 토론 ----
+    ("discussion", "Why did a January 2024 poster think asyncio-eventloop.rst was unreferenced, and what was the real cause?", ["disc-43375-2", "disc-43375-3"], "It is referenced in Doc/library/asyncio.rst; the poster's find/xargs command was wrong (-print0 without -0)"),
+    ("discussion", "What did Guido say about the exception ordering example in the tutorial confusion thread?", ["disc-97456-2"], "It is both: if the exception classes are related by inheritance, the order of the except clauses matters"),
+    ("discussion", "Why were 'in' and 'type' highlighted in the enum syntax example in the January 2024 thread?", ["disc-43979-2"], "The highlighter behaved correctly: they are a keyword and a builtin in that input; Discourse shows the same"),
+    ("discussion", "What did encukou ask the poster of the Future.cancel wording suggestion to do?", ["disc-108328-2"], "Open a pull request"),
+    ("discussion", "What related project did Jelle suggest to someone comparing modules with their rst files to find undocumented parts?", ["disc-43658-2"], "Finding things that are documented but missing from typeshed"),
+    ("discussion", "Who was suggested as a person to talk to about using the Diataxis framework for Python documentation?", ["disc-92478-3"], "DanieleProcida"),
+    ("discussion", "What objection was raised to linking personal blogs from the Python docs in the 2026 thread?", ["disc-107890-4"], "The docs should be about Python, not about exposing or highlighting a particular person or how to hire them"),
+    ("discussion", "How does Barry avoid retyping configure arguments for the combinations he uses?", ["disc-60675-3"], "He keeps a little sh script collecting the common arguments"),
+    # ---- PEP 헤더 ----
+    ("pep_meta", "Who wrote the PEP defining a file format to record Python dependencies for reproducible installation, and what is its status?", ["doc-pep-0751-c01"], "Brett Cannon; Final (PEP 751)"),
+    ("pep_meta", "Who is the first listed author of the safe external debugger interface PEP and what is its status?", ["doc-pep-0768-c01"], "Pablo Galindo Salgado; Final (PEP 768)"),
+    ("pep_meta", "Who wrote the PEP on criteria for supported status of free-threaded Python and what is its status?", ["doc-pep-0779-c01"], "Thomas Wouters; Final (PEP 779)"),
+    ("pep_meta", "Who authored the PEP disallowing return, break and continue that exit a finally block?", ["doc-pep-0765-c01"], "Irit Katriel and Alyssa Coghlan; Final (PEP 765)"),
+    ("pep_meta", "Who wrote the PEP for a Python installation manager for Windows, and what is its status?", ["doc-pep-0773-c01"], "Steve Dower; Final (PEP 773)"),
+    # ---- 답이 없는 질문 ----
+    ("unanswerable", "Who approved the PR that switched the devguide CI to install packages with uv?", [], "Not in the corpus (reviews were not collected)"),
+    ("unanswerable", "What was the vote tally when the Steering Council deferred the multiple-interpreters PEP?", [], "Not in the corpus"),
+    ("unanswerable", "What did the Steering Council discuss in its January 2025 meetings?", [], "Not in the corpus (the notes end in October 2024)"),
+    ("unanswerable", "Who authored PEP 9001?", [], "No such PEP in the corpus"),
+    ("unanswerable", "How many people attended the February 2024 documentation community meeting?", [], "Not in the corpus"),
+    ("unanswerable", "How much money was budgeted for Developers in Residence in 2025?", [], "Not in the corpus (the notes only mention budget planning)"),
+    ("unanswerable", "What is the email address of the Steering Council's Communications Liaison?", [], "Not in the corpus"),
+    ("unanswerable", "How long did the Steering Council meeting on 4 September 2024 last?", [], "Not in the corpus"),
+]
+
 # 답이 없는 질문이 정말 자료에 없는지 확인하는 키워드 (모두 포함하는 레코드 수가 0에 가까워야 함)
 UNANSWERABLE_CHECKS = {
     "salary of liaison": (["salary", "liaison"], 0),
     "SC December 2024 minutes": (["minutes-2024-12"], 0),
+    "SC 2025 minutes": (["minutes-2025"], 0),
     "Ned votes": (["batchelder", "votes"], 0),
     "sprint registration fee": (["registration fee"], 0),
-    "OpenSSL PR review": (["openssl", "approved"], None),  # 참고용 (0이 아닐 수 있음)
+    "vote tally": (["tally"], 0),
+    "PEP 9001": (["doc-pep-9001"], 0),
+    "attendance": (["attendance"], 0),
+    "DiR budget amount": (["developer in residence", "budget", "$"], 0),
+    "liaison email": (["velda", "@"], 0),
+    "meeting duration": (["meeting", "lasted"], None),
+    "uv PR approval": (["uv", "approved by"], None),
 }
 
 
@@ -134,11 +209,11 @@ def created_of(evidence_id: str) -> str:
 def main() -> None:
     problems = []
     questions = []
-    for number, (kind, question, gold, reference) in enumerate(RAW, 1):
+    for number, (kind, question, gold, reference) in enumerate(RAW + RAW2, 1):
         missing = [g for g in gold if g not in records]
         if missing:
             problems.append(f"q{number:03d} 정답 근거 없음: {missing}")
-        if kind in ("pr_list", "minutes_list") and not gold:
+        if kind in ("list", "minutes_list") and not gold:
             problems.append(f"q{number:03d} 목록형인데 정답 근거가 비어 있음")
         questions.append(
             {
