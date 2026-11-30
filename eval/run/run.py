@@ -3,6 +3,9 @@
   B0: 벡터 상위 3개를 근거로 답변, 답하면 검색 1위 1개를 인용 (현재 서비스 방식)
   C1: 자료 없이 모델 지식만으로 답변 (대조군)
   C2: 정답 근거 레코드를 직접 제공 (대조군, 답 있는 질문만)
+  H1: B0에서 검색 순위만 벡터+BM25 결합으로 바꿈 (experiments.md)
+  H2: B0의 벡터 상위 30개를 LLM 점수로 다시 정렬 (experiments.md)
+  H3: H2의 답을 그대로 두고, 답을 뒷받침하는 자료를 골라 인용 (H2 실행 결과가 있어야 함)
 
 챗봇 쪽 함수에는 질문 문장만 전달한다. C2만 예외로 정답 근거를 받는다.
 
@@ -15,7 +18,8 @@ import config
 import index
 import llm
 
-CONFIGS = ("B0", "C1", "C2")
+CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3")
+RETRIEVAL_CONFIGS = ("B0", "H1", "H2")  # 검색 후 상위 3개로 답하고 1위를 인용하는 구성
 
 
 def refused(text: str) -> bool:
@@ -27,11 +31,63 @@ def ask_with_context(question: str, evidence_ids: list[str], records: dict) -> s
     return llm.answer(config.ANSWER_SYSTEM, config.ANSWER_USER.format(context=context, question=question))
 
 
+def retrieve(names: list[str], questions: list[dict], records: dict) -> dict[str, dict[str, list[str]]]:
+    """구성별, 질문별 상위 DIAGNOSTIC_TOP_K개 순위. 검색은 결과가 항상 같아 한 번만 계산한다."""
+    wanted = [name for name in names if name in RETRIEVAL_CONFIGS]
+    if not wanted:
+        return {}
+    matrix, ids = index.load_index()
+    vectors = index.query_vectors([q["question"] for q in questions])
+    lexical = None
+    if "H1" in wanted:
+        from lexical import Lexical
+
+        lexical = Lexical(records)
+    result = {name: {} for name in wanted}
+    for q in questions:
+        exclude = f"disc-{q['exclude_topic']}-" if "exclude_topic" in q else None
+        vector = vectors[q["question"]]
+        for name in ("B0", "H2"):  # H2의 후보는 B0와 같고, 순위는 실행할 때 LLM이 바꾼다
+            if name in wanted:
+                result[name][q["id"]] = index.search(matrix, ids, vector, config.DIAGNOSTIC_TOP_K, exclude)
+        if "H1" in wanted:
+            from lexical import fuse
+
+            rankings = [
+                index.search(matrix, ids, vector, config.FUSION_DEPTH, exclude),
+                lexical.search(q["question"], config.FUSION_DEPTH, exclude),
+            ]
+            result["H1"][q["id"]] = fuse(rankings, config.RRF_CONSTANT, config.DIAGNOSTIC_TOP_K)
+    return result
+
+
+def rerank(question: str, retrieved: list[str], records: dict) -> tuple[list[str], dict[str, int]]:
+    candidates = retrieved[: config.RERANK_CANDIDATES]
+    listing = "\n\n".join(
+        f"### 자료 {n}\n{records[i]['text'][: config.RERANK_MAX_CHARS]}" for n, i in enumerate(candidates, 1)
+    )
+    rows = llm.score_candidates(config.RERANK_USER.format(question=question, candidates=listing))
+    scores = {candidates[row["n"] - 1]: row["score"] for row in rows if 1 <= row["n"] <= len(candidates)}
+    ordered = sorted(candidates, key=lambda i: -scores.get(i, 0))  # 안정 정렬: 동점은 원래 순위
+    return ordered + retrieved[config.RERANK_CANDIDATES :], scores
+
+
 def run_b0(question: str, retrieved: list[str], records: dict) -> dict:
     top = retrieved[: config.BASELINE_TOP_K]
     text = ask_with_context(question, top, records)
     answered = not refused(text)
     return {"answered": answered, "answer": text, "cited": top[:1] if answered else [], "retrieved": retrieved}
+
+
+def cite(question: str, base: dict, records: dict) -> dict:
+    """base(H2 결과)의 답은 그대로 두고 인용만 다시 고른다."""
+    result = {key: base[key] for key in ("answered", "answer", "retrieved")}
+    if not base["answered"]:
+        return {**result, "cited": []}
+    top = base["retrieved"][: config.BASELINE_TOP_K]
+    listing = "\n\n".join(f"### 자료 {n}\n{records[i]['text']}" for n, i in enumerate(top, 1))
+    used = llm.select_sources(config.CITE_USER.format(question=question, answer=base["answer"], sources=listing))
+    return {**result, "cited": [top[n - 1] for n in sorted(set(used)) if 1 <= n <= len(top)]}
 
 
 def run_c1(question: str) -> dict:
@@ -56,13 +112,7 @@ def main() -> None:
 
     records = config.load_records()
     questions = config.load_questions(args.split)
-    retrieved = {}
-    if "B0" in args.configs:
-        matrix, ids = index.load_index()
-        vectors = index.query_vectors([q["question"] for q in questions])
-        for q in questions:
-            exclude = f"disc-{q['exclude_topic']}-" if "exclude_topic" in q else None
-            retrieved[q["id"]] = index.search(matrix, ids, vectors[q["question"]], config.DIAGNOSTIC_TOP_K, exclude)
+    retrieved = retrieve(args.configs, questions, records)
 
     for name in args.configs:
         for run_number in range(1, args.runs + 1):
@@ -73,9 +123,20 @@ def main() -> None:
                 done = {json.loads(line)["id"] for line in path.read_text(encoding="utf-8").splitlines()}
             todo = [q for q in questions if q["id"] not in done and (name != "C2" or q["answerable"])]
             print(f"{name} run{run_number}: {len(todo)}문항 (이미 완료 {len(done)})", flush=True)
+            base = {}
+            if name == "H3":
+                source = path.with_name(f"H2_run{run_number}.jsonl")
+                if not source.exists():
+                    raise SystemExit(f"H3에는 {source.name}이 필요합니다. H2를 먼저 실행하세요.")
+                base = {row["id"]: row for row in map(json.loads, source.read_text(encoding="utf-8").splitlines())}
             for q in todo:
-                if name == "B0":
-                    result = run_b0(q["question"], retrieved[q["id"]], records)
+                if name == "H3":
+                    result = cite(q["question"], base[q["id"]], records)
+                elif name == "H2":
+                    ordered, scores = rerank(q["question"], retrieved[name][q["id"]], records)
+                    result = {**run_b0(q["question"], ordered, records), "scores": scores}
+                elif name in RETRIEVAL_CONFIGS:
+                    result = run_b0(q["question"], retrieved[name][q["id"]], records)
                 elif name == "C1":
                     result = run_c1(q["question"])
                 else:

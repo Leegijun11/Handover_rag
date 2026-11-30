@@ -51,6 +51,56 @@ def answer(system: str, user: str) -> str:
     return response.choices[0].message.content or ""
 
 
+def score_candidates(user: str) -> list[dict]:
+    """[{"n": 자료 번호, "score": 0~10}]"""
+    item = {
+        "type": "object",
+        "properties": {"n": {"type": "integer"}, "score": {"type": "integer"}},
+        "required": ["n", "score"],
+        "additionalProperties": False,
+    }
+    schema = {
+        "type": "object",
+        "properties": {"scores": {"type": "array", "items": item}},
+        "required": ["scores"],
+        "additionalProperties": False,
+    }
+    response = client().chat.completions.create(
+        model=config.ANSWER_MODEL,
+        temperature=config.ANSWER_TEMPERATURE,
+        max_completion_tokens=2000,
+        response_format={"type": "json_schema", "json_schema": {"name": "scores", "strict": True, "schema": schema}},
+        messages=[{"role": "system", "content": config.RERANK_SYSTEM}, {"role": "user", "content": user}],
+    )
+    _log_usage("rerank", config.ANSWER_MODEL, response.usage)
+    content = response.choices[0].message.content
+    if not content or response.choices[0].finish_reason == "length":
+        raise RuntimeError(f"점수 응답이 비었거나 잘렸습니다 (finish_reason={response.choices[0].finish_reason})")
+    return json.loads(content)["scores"]
+
+
+def select_sources(user: str) -> list[int]:
+    """답변을 뒷받침하는 자료 번호 목록."""
+    schema = {
+        "type": "object",
+        "properties": {"used": {"type": "array", "items": {"type": "integer"}}},
+        "required": ["used"],
+        "additionalProperties": False,
+    }
+    response = client().chat.completions.create(
+        model=config.ANSWER_MODEL,
+        temperature=config.ANSWER_TEMPERATURE,
+        max_completion_tokens=200,
+        response_format={"type": "json_schema", "json_schema": {"name": "sources", "strict": True, "schema": schema}},
+        messages=[{"role": "system", "content": config.CITE_SYSTEM}, {"role": "user", "content": user}],
+    )
+    _log_usage("cite", config.ANSWER_MODEL, response.usage)
+    content = response.choices[0].message.content
+    if not content or response.choices[0].finish_reason == "length":
+        raise RuntimeError(f"인용 선택 응답이 비었거나 잘렸습니다 (finish_reason={response.choices[0].finish_reason})")
+    return json.loads(content)["used"]
+
+
 def judge(user: str) -> dict:
     schema = {
         "type": "object",

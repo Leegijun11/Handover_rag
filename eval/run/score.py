@@ -79,6 +79,14 @@ def retrieval_diagnostics(rows: list[dict], questions: dict) -> dict:
     return result
 
 
+def average(items: list):
+    """같은 구조의 진단 결과 여러 개를 항목별로 평균한다 (실행마다 순위가 달라지는 구성용)."""
+    if isinstance(items[0], dict):
+        keys = {key for item in items for key in item}
+        return {key: average([item[key] for item in items if key in item]) for key in sorted(keys)}
+    return items[0] if all(item == items[0] for item in items) else sum(items) / len(items)
+
+
 # ---------- 채점 ----------
 def judge_prompt(question: dict, answer: str, records: dict) -> str:
     parts = [f"Question:\n{question['question']}", f"Reference answer:\n{question['reference_answer']}"]
@@ -193,7 +201,7 @@ def main() -> None:
             if subset[0]:
                 entry["groups"][label] = aggregate(subset, questions)
         if "retrieved" in runs[0][0]:
-            entry["retrieval"] = retrieval_diagnostics(runs[0], questions)
+            entry["retrieval"] = average([retrieval_diagnostics(rows, questions) for rows in runs])
         entry["per_question"] = {
             r["id"]: [{"answered": x["answered"], "correct": x["correct"], "cited": x["cited"]}
                       for rows in runs for x in rows if x["id"] == r["id"]]

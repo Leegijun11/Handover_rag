@@ -256,43 +256,43 @@
     }
    },
    "retrieval": {
-    "hit@3": 0.6666666666666666,
-    "recall@3": 0.64,
     "hit@10": 0.8666666666666667,
-    "recall@10": 0.83,
+    "hit@3": 0.6666666666666666,
     "hit@50": 0.9666666666666667,
+    "hit_by_gold_source": {
+     "disc": {
+      "hit@10": 0.8888888888888888,
+      "hit@3": 0.6666666666666666,
+      "hit@50": 0.8888888888888888,
+      "n": 9
+     },
+     "doc": {
+      "hit@10": 0.6,
+      "hit@3": 0.4,
+      "hit@50": 0.6,
+      "n": 5
+     },
+     "minutes": {
+      "hit@10": 0.5714285714285714,
+      "hit@3": 0.2857142857142857,
+      "hit@50": 0.8571428571428571,
+      "n": 7
+     },
+     "pr": {
+      "hit@10": 0.9230769230769231,
+      "hit@3": 0.8461538461538461,
+      "hit@50": 1.0,
+      "n": 13
+     }
+    },
+    "recall@10": 0.83,
+    "recall@3": 0.64,
     "recall@50": 0.9233333333333333,
     "top3_source_share": {
      "disc": 0.28431372549019607,
      "doc": 0.1568627450980392,
      "minutes": 0.28431372549019607,
      "pr": 0.27450980392156865
-    },
-    "hit_by_gold_source": {
-     "disc": {
-      "n": 9,
-      "hit@3": 0.6666666666666666,
-      "hit@10": 0.8888888888888888,
-      "hit@50": 0.8888888888888888
-     },
-     "doc": {
-      "n": 5,
-      "hit@3": 0.4,
-      "hit@10": 0.6,
-      "hit@50": 0.6
-     },
-     "minutes": {
-      "n": 7,
-      "hit@3": 0.2857142857142857,
-      "hit@10": 0.5714285714285714,
-      "hit@50": 0.8571428571428571
-     },
-     "pr": {
-      "n": 13,
-      "hit@3": 0.8461538461538461,
-      "hit@10": 0.9230769230769231,
-      "hit@50": 1.0
-     }
     }
    },
    "per_question": {
@@ -2562,6 +2562,3099 @@
      },
      {
       "answered": true,
+      "correct": true,
+      "cited": []
+     }
+    ]
+   }
+  },
+  "H1": {
+   "overall": {
+    "runs": 3,
+    "n": 34,
+    "evidence_f1": {
+     "mean": 0.5249554367201426,
+     "min": 0.5249554367201426,
+     "max": 0.5249554367201426
+    },
+    "accuracy": {
+     "mean": 0.5490196078431372,
+     "min": 0.5294117647058824,
+     "max": 0.5588235294117647
+    },
+    "correct_refusal": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "over_refusal": {
+     "mean": 0.20000000000000004,
+     "min": 0.2,
+     "max": 0.2
+    }
+   },
+   "by_type": {
+    "discussion": {
+     "runs": 3,
+     "n": 7,
+     "evidence_f1": {
+      "mean": 0.42857142857142855,
+      "min": 0.42857142857142855,
+      "max": 0.42857142857142855
+     },
+     "accuracy": {
+      "mean": 0.5714285714285714,
+      "min": 0.5714285714285714,
+      "max": 0.5714285714285714
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.14285714285714285,
+      "min": 0.14285714285714285,
+      "max": 0.14285714285714285
+     }
+    },
+    "list": {
+     "runs": 3,
+     "n": 1,
+     "evidence_f1": {
+      "mean": 0.1818181818181818,
+      "min": 0.18181818181818182,
+      "max": 0.18181818181818182
+     },
+     "accuracy": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "minutes": {
+     "runs": 3,
+     "n": 4,
+     "evidence_f1": {
+      "mean": 0.25,
+      "min": 0.25,
+      "max": 0.25
+     },
+     "accuracy": {
+      "mean": 0.75,
+      "min": 0.75,
+      "max": 0.75
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.25,
+      "min": 0.25,
+      "max": 0.25
+     }
+    },
+    "multi": {
+     "runs": 3,
+     "n": 4,
+     "evidence_f1": {
+      "mean": 0.16666666666666666,
+      "min": 0.16666666666666666,
+      "max": 0.16666666666666666
+     },
+     "accuracy": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    },
+    "pep_meta": {
+     "runs": 3,
+     "n": 3,
+     "evidence_f1": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "accuracy": {
+      "mean": 0.6666666666666666,
+      "min": 0.6666666666666666,
+      "max": 0.6666666666666666
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.3333333333333333,
+      "min": 0.3333333333333333,
+      "max": 0.3333333333333333
+     }
+    },
+    "pr_content": {
+     "runs": 3,
+     "n": 6,
+     "evidence_f1": {
+      "mean": 0.8333333333333334,
+      "min": 0.8333333333333334,
+      "max": 0.8333333333333334
+     },
+     "accuracy": {
+      "mean": 0.27777777777777773,
+      "min": 0.16666666666666666,
+      "max": 0.3333333333333333
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.16666666666666666,
+      "min": 0.16666666666666666,
+      "max": 0.16666666666666666
+     }
+    },
+    "pr_fact": {
+     "runs": 3,
+     "n": 5,
+     "evidence_f1": {
+      "mean": 0.8000000000000002,
+      "min": 0.8,
+      "max": 0.8
+     },
+     "accuracy": {
+      "mean": 0.4000000000000001,
+      "min": 0.4,
+      "max": 0.4
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "unanswerable": {
+     "runs": 3,
+     "n": 4,
+     "evidence_f1": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "correct_refusal": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "over_refusal": null
+    }
+   },
+   "groups": {
+    "single_gold": {
+     "runs": 3,
+     "n": 25,
+     "evidence_f1": {
+      "mean": 0.52,
+      "min": 0.52,
+      "max": 0.52
+     },
+     "accuracy": {
+      "mean": 0.5066666666666667,
+      "min": 0.48,
+      "max": 0.52
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.16,
+      "min": 0.16,
+      "max": 0.16
+     }
+    },
+    "multi_gold": {
+     "runs": 3,
+     "n": 5,
+     "evidence_f1": {
+      "mean": 0.16969696969696968,
+      "min": 0.16969696969696968,
+      "max": 0.16969696969696968
+     },
+     "accuracy": {
+      "mean": 0.4000000000000001,
+      "min": 0.4,
+      "max": 0.4
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.4000000000000001,
+      "min": 0.4,
+      "max": 0.4
+     }
+    },
+    "excluding_memory_solvable": {
+     "runs": 3,
+     "n": 34,
+     "evidence_f1": {
+      "mean": 0.5249554367201426,
+      "min": 0.5249554367201426,
+      "max": 0.5249554367201426
+     },
+     "accuracy": {
+      "mean": 0.5490196078431372,
+      "min": 0.5294117647058824,
+      "max": 0.5588235294117647
+     },
+     "correct_refusal": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "over_refusal": {
+      "mean": 0.20000000000000004,
+      "min": 0.2,
+      "max": 0.2
+     }
+    }
+   },
+   "retrieval": {
+    "hit@10": 0.9,
+    "hit@3": 0.7333333333333333,
+    "hit@50": 0.9666666666666667,
+    "hit_by_gold_source": {
+     "disc": {
+      "hit@10": 0.7777777777777778,
+      "hit@3": 0.6666666666666666,
+      "hit@50": 1.0,
+      "n": 9
+     },
+     "doc": {
+      "hit@10": 0.6,
+      "hit@3": 0.4,
+      "hit@50": 0.6,
+      "n": 5
+     },
+     "minutes": {
+      "hit@10": 0.8571428571428571,
+      "hit@3": 0.5714285714285714,
+      "hit@50": 0.8571428571428571,
+      "n": 7
+     },
+     "pr": {
+      "hit@10": 0.9230769230769231,
+      "hit@3": 0.8461538461538461,
+      "hit@50": 1.0,
+      "n": 13
+     }
+    },
+    "recall@10": 0.8533333333333334,
+    "recall@3": 0.69,
+    "recall@50": 0.94,
+    "top3_source_share": {
+     "disc": 0.27450980392156865,
+     "doc": 0.14705882352941177,
+     "minutes": 0.27450980392156865,
+     "pr": 0.30392156862745096
+    }
+   },
+   "per_question": {
+    "q006": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1637"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1637"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1637"
+      ]
+     }
+    ],
+    "q007": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1284"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1284"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1284"
+      ]
+     }
+    ],
+    "q008": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1635"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1635"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1635"
+      ]
+     }
+    ],
+    "q010": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1670"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1670"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1670"
+      ]
+     }
+    ],
+    "q013": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1349"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1349"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1349"
+      ]
+     }
+    ],
+    "q020": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q025": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-10-09"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-10-09"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-10-09"
+      ]
+     }
+    ],
+    "q029": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"
+      ]
+     }
+    ],
+    "q030": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "minutes-2024-07-03"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "minutes-2024-07-03"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "minutes-2024-07-03"
+      ]
+     }
+    ],
+    "q035": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0762-c03"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0762-c03"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0762-c03"
+      ]
+     }
+    ],
+    "q036": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q040": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-44502-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-44502-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-44502-1"
+      ]
+     }
+    ],
+    "q041": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-108104-3"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-108104-3"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-108104-3"
+      ]
+     }
+    ],
+    "q048": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-70900-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-70900-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-70900-2"
+      ]
+     }
+    ],
+    "q051": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q052": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-80716-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-80716-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-80716-1"
+      ]
+     }
+    ],
+    "q053": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ],
+    "q055": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ],
+    "q057": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ],
+    "q059": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q064": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1889"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1889"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1889"
+      ]
+     }
+    ],
+    "q066": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-58580-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-58580-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-58580-1"
+      ]
+     }
+    ],
+    "q070": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q074": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2021-04-april-5"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2021-04-april-5"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2021-04-april-5"
+      ]
+     }
+    ],
+    "q078": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1819"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1819"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1819"
+      ]
+     }
+    ],
+    "q079": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1924"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1924"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1924"
+      ]
+     }
+    ],
+    "q083": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1827"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1827"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1827"
+      ]
+     }
+    ],
+    "q084": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1748"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1748"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1748"
+      ]
+     }
+    ],
+    "q089": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-562"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-562"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-562"
+      ]
+     }
+    ],
+    "q093": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-97456-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-97456-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-97456-2"
+      ]
+     }
+    ],
+    "q096": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-43658-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-43658-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-43658-2"
+      ]
+     }
+    ],
+    "q101": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q103": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0765-c02"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0765-c02"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0765-c02"
+      ]
+     }
+    ],
+    "q107": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ]
+   }
+  },
+  "H2": {
+   "overall": {
+    "runs": 3,
+    "n": 34,
+    "evidence_f1": {
+     "mean": 0.6327985739750446,
+     "min": 0.6131907308377896,
+     "max": 0.642602495543672
+    },
+    "accuracy": {
+     "mean": 0.6176470588235294,
+     "min": 0.5882352941176471,
+     "max": 0.6470588235294118
+    },
+    "correct_refusal": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "over_refusal": {
+     "mean": 0.14444444444444446,
+     "min": 0.13333333333333333,
+     "max": 0.16666666666666666
+    }
+   },
+   "by_type": {
+    "discussion": {
+     "runs": 3,
+     "n": 7,
+     "evidence_f1": {
+      "mean": 0.5714285714285714,
+      "min": 0.5714285714285714,
+      "max": 0.5714285714285714
+     },
+     "accuracy": {
+      "mean": 0.7142857142857143,
+      "min": 0.7142857142857143,
+      "max": 0.7142857142857143
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.14285714285714285,
+      "min": 0.14285714285714285,
+      "max": 0.14285714285714285
+     }
+    },
+    "list": {
+     "runs": 3,
+     "n": 1,
+     "evidence_f1": {
+      "mean": 0.1818181818181818,
+      "min": 0.18181818181818182,
+      "max": 0.18181818181818182
+     },
+     "accuracy": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "minutes": {
+     "runs": 3,
+     "n": 4,
+     "evidence_f1": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "multi": {
+     "runs": 3,
+     "n": 4,
+     "evidence_f1": {
+      "mean": 0.16666666666666666,
+      "min": 0.16666666666666666,
+      "max": 0.16666666666666666
+     },
+     "accuracy": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    },
+    "pep_meta": {
+     "runs": 3,
+     "n": 3,
+     "evidence_f1": {
+      "mean": 0.6666666666666666,
+      "min": 0.6666666666666666,
+      "max": 0.6666666666666666
+     },
+     "accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "pr_content": {
+     "runs": 3,
+     "n": 6,
+     "evidence_f1": {
+      "mean": 0.7777777777777778,
+      "min": 0.6666666666666666,
+      "max": 0.8333333333333334
+     },
+     "accuracy": {
+      "mean": 0.27777777777777773,
+      "min": 0.16666666666666666,
+      "max": 0.3333333333333333
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.2222222222222222,
+      "min": 0.16666666666666666,
+      "max": 0.3333333333333333
+     }
+    },
+    "pr_fact": {
+     "runs": 3,
+     "n": 5,
+     "evidence_f1": {
+      "mean": 0.8000000000000002,
+      "min": 0.8,
+      "max": 0.8
+     },
+     "accuracy": {
+      "mean": 0.26666666666666666,
+      "min": 0.2,
+      "max": 0.4
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "unanswerable": {
+     "runs": 3,
+     "n": 4,
+     "evidence_f1": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "correct_refusal": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "over_refusal": null
+    }
+   },
+   "groups": {
+    "single_gold": {
+     "runs": 3,
+     "n": 25,
+     "evidence_f1": {
+      "mean": 0.6666666666666666,
+      "min": 0.64,
+      "max": 0.68
+     },
+     "accuracy": {
+      "mean": 0.6,
+      "min": 0.56,
+      "max": 0.64
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.09333333333333334,
+      "min": 0.08,
+      "max": 0.12
+     }
+    },
+    "multi_gold": {
+     "runs": 3,
+     "n": 5,
+     "evidence_f1": {
+      "mean": 0.16969696969696968,
+      "min": 0.16969696969696968,
+      "max": 0.16969696969696968
+     },
+     "accuracy": {
+      "mean": 0.4000000000000001,
+      "min": 0.4,
+      "max": 0.4
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.4000000000000001,
+      "min": 0.4,
+      "max": 0.4
+     }
+    },
+    "excluding_memory_solvable": {
+     "runs": 3,
+     "n": 34,
+     "evidence_f1": {
+      "mean": 0.6327985739750446,
+      "min": 0.6131907308377896,
+      "max": 0.642602495543672
+     },
+     "accuracy": {
+      "mean": 0.6176470588235294,
+      "min": 0.5882352941176471,
+      "max": 0.6470588235294118
+     },
+     "correct_refusal": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "over_refusal": {
+      "mean": 0.14444444444444446,
+      "min": 0.13333333333333333,
+      "max": 0.16666666666666666
+     }
+    }
+   },
+   "retrieval": {
+    "hit@10": 0.9333333333333333,
+    "hit@3": 0.9,
+    "hit@50": 0.9666666666666667,
+    "hit_by_gold_source": {
+     "disc": {
+      "hit@10": 0.8888888888888888,
+      "hit@3": 0.7777777777777778,
+      "hit@50": 0.8888888888888888,
+      "n": 9
+     },
+     "doc": {
+      "hit@10": 0.6,
+      "hit@3": 0.6,
+      "hit@50": 0.6,
+      "n": 5
+     },
+     "minutes": {
+      "hit@10": 0.8571428571428571,
+      "hit@3": 0.8571428571428571,
+      "hit@50": 0.8571428571428571,
+      "n": 7
+     },
+     "pr": {
+      "hit@10": 0.9230769230769231,
+      "hit@3": 0.9230769230769231,
+      "hit@50": 1.0,
+      "n": 13
+     }
+    },
+    "recall@10": 0.89,
+    "recall@3": 0.8433333333333334,
+    "recall@50": 0.9233333333333333,
+    "top3_source_share": {
+     "disc": 0.26143790849673204,
+     "doc": 0.1699346405228758,
+     "minutes": 0.28431372549019607,
+     "pr": 0.28431372549019607
+    }
+   },
+   "per_question": {
+    "q006": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1637"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1637"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1637"
+      ]
+     }
+    ],
+    "q007": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1284"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1284"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1284"
+      ]
+     }
+    ],
+    "q008": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1635"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1635"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1635"
+      ]
+     }
+    ],
+    "q010": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1670"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1670"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1670"
+      ]
+     }
+    ],
+    "q013": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1349"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1349"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1349"
+      ]
+     }
+    ],
+    "q020": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q025": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-10-09"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-10-09"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-10-09"
+      ]
+     }
+    ],
+    "q029": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"
+      ]
+     }
+    ],
+    "q030": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "minutes-2024-07-03"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "minutes-2024-07-03"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "minutes-2024-07-03"
+      ]
+     }
+    ],
+    "q035": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0762-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0762-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0762-c01"
+      ]
+     }
+    ],
+    "q036": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q040": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-44502-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-44502-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-44502-2"
+      ]
+     }
+    ],
+    "q041": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-108104-3"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-108104-3"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-108104-3"
+      ]
+     }
+    ],
+    "q048": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-70900-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-70900-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-70900-2"
+      ]
+     }
+    ],
+    "q051": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q052": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-80716-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-80716-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-80716-1"
+      ]
+     }
+    ],
+    "q053": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ],
+    "q055": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ],
+    "q057": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ],
+    "q059": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q064": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1889"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1889"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1889"
+      ]
+     }
+    ],
+    "q066": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-58580-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-58580-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-58580-1"
+      ]
+     }
+    ],
+    "q070": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-09-18"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-10-23"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-09-18"
+      ]
+     }
+    ],
+    "q074": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-04-05-06-april-through-june-19-2024-steering-coun-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-04-05-06-april-through-june-19-2024-steering-coun-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-04-05-06-april-through-june-19-2024-steering-coun-c01"
+      ]
+     }
+    ],
+    "q078": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1819"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1819"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1819"
+      ]
+     }
+    ],
+    "q079": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1924"
+      ]
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1924"
+      ]
+     }
+    ],
+    "q083": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1827"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1827"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1827"
+      ]
+     }
+    ],
+    "q084": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1748"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1748"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1748"
+      ]
+     }
+    ],
+    "q089": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-562"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-562"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-562"
+      ]
+     }
+    ],
+    "q093": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-97456-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-97456-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-97456-2"
+      ]
+     }
+    ],
+    "q096": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-43658-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-43658-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-43658-2"
+      ]
+     }
+    ],
+    "q101": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0768-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0768-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0768-c01"
+      ]
+     }
+    ],
+    "q103": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0765-c10"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0765-c10"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0765-c10"
+      ]
+     }
+    ],
+    "q107": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ]
+   }
+  },
+  "H3": {
+   "overall": {
+    "runs": 3,
+    "n": 34,
+    "evidence_f1": {
+     "mean": 0.7652086475615887,
+     "min": 0.748868778280543,
+     "max": 0.7782805429864252
+    },
+    "accuracy": {
+     "mean": 0.6176470588235294,
+     "min": 0.5882352941176471,
+     "max": 0.6470588235294118
+    },
+    "correct_refusal": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "over_refusal": {
+     "mean": 0.14444444444444446,
+     "min": 0.13333333333333333,
+     "max": 0.16666666666666666
+    }
+   },
+   "by_type": {
+    "discussion": {
+     "runs": 3,
+     "n": 7,
+     "evidence_f1": {
+      "mean": 0.6428571428571429,
+      "min": 0.6428571428571429,
+      "max": 0.6428571428571429
+     },
+     "accuracy": {
+      "mean": 0.7142857142857143,
+      "min": 0.7142857142857143,
+      "max": 0.7142857142857143
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.14285714285714285,
+      "min": 0.14285714285714285,
+      "max": 0.14285714285714285
+     }
+    },
+    "list": {
+     "runs": 3,
+     "n": 1,
+     "evidence_f1": {
+      "mean": 0.4615384615384615,
+      "min": 0.4615384615384615,
+      "max": 0.4615384615384615
+     },
+     "accuracy": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "minutes": {
+     "runs": 3,
+     "n": 4,
+     "evidence_f1": {
+      "mean": 0.9722222222222222,
+      "min": 0.9166666666666666,
+      "max": 1.0
+     },
+     "accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "multi": {
+     "runs": 3,
+     "n": 4,
+     "evidence_f1": {
+      "mean": 0.375,
+      "min": 0.375,
+      "max": 0.375
+     },
+     "accuracy": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    },
+    "pep_meta": {
+     "runs": 3,
+     "n": 3,
+     "evidence_f1": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "pr_content": {
+     "runs": 3,
+     "n": 6,
+     "evidence_f1": {
+      "mean": 0.7777777777777778,
+      "min": 0.6666666666666666,
+      "max": 0.8333333333333334
+     },
+     "accuracy": {
+      "mean": 0.27777777777777773,
+      "min": 0.16666666666666666,
+      "max": 0.3333333333333333
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.2222222222222222,
+      "min": 0.16666666666666666,
+      "max": 0.3333333333333333
+     }
+    },
+    "pr_fact": {
+     "runs": 3,
+     "n": 5,
+     "evidence_f1": {
+      "mean": 0.8000000000000002,
+      "min": 0.8,
+      "max": 0.8
+     },
+     "accuracy": {
+      "mean": 0.26666666666666666,
+      "min": 0.2,
+      "max": 0.4
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "unanswerable": {
+     "runs": 3,
+     "n": 4,
+     "evidence_f1": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "correct_refusal": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "over_refusal": null
+    }
+   },
+   "groups": {
+    "single_gold": {
+     "runs": 3,
+     "n": 25,
+     "evidence_f1": {
+      "mean": 0.8022222222222223,
+      "min": 0.78,
+      "max": 0.82
+     },
+     "accuracy": {
+      "mean": 0.6,
+      "min": 0.56,
+      "max": 0.64
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.09333333333333334,
+      "min": 0.08,
+      "max": 0.12
+     }
+    },
+    "multi_gold": {
+     "runs": 3,
+     "n": 5,
+     "evidence_f1": {
+      "mean": 0.3923076923076923,
+      "min": 0.3923076923076923,
+      "max": 0.3923076923076923
+     },
+     "accuracy": {
+      "mean": 0.4000000000000001,
+      "min": 0.4,
+      "max": 0.4
+     },
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.4000000000000001,
+      "min": 0.4,
+      "max": 0.4
+     }
+    },
+    "excluding_memory_solvable": {
+     "runs": 3,
+     "n": 34,
+     "evidence_f1": {
+      "mean": 0.7652086475615887,
+      "min": 0.748868778280543,
+      "max": 0.7782805429864252
+     },
+     "accuracy": {
+      "mean": 0.6176470588235294,
+      "min": 0.5882352941176471,
+      "max": 0.6470588235294118
+     },
+     "correct_refusal": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "over_refusal": {
+      "mean": 0.14444444444444446,
+      "min": 0.13333333333333333,
+      "max": 0.16666666666666666
+     }
+    }
+   },
+   "retrieval": {
+    "hit@10": 0.9333333333333333,
+    "hit@3": 0.9,
+    "hit@50": 0.9666666666666667,
+    "hit_by_gold_source": {
+     "disc": {
+      "hit@10": 0.8888888888888888,
+      "hit@3": 0.7777777777777778,
+      "hit@50": 0.8888888888888888,
+      "n": 9
+     },
+     "doc": {
+      "hit@10": 0.6,
+      "hit@3": 0.6,
+      "hit@50": 0.6,
+      "n": 5
+     },
+     "minutes": {
+      "hit@10": 0.8571428571428571,
+      "hit@3": 0.8571428571428571,
+      "hit@50": 0.8571428571428571,
+      "n": 7
+     },
+     "pr": {
+      "hit@10": 0.9230769230769231,
+      "hit@3": 0.9230769230769231,
+      "hit@50": 1.0,
+      "n": 13
+     }
+    },
+    "recall@10": 0.89,
+    "recall@3": 0.8433333333333334,
+    "recall@50": 0.9233333333333333,
+    "top3_source_share": {
+     "disc": 0.26143790849673204,
+     "doc": 0.1699346405228758,
+     "minutes": 0.28431372549019607,
+     "pr": 0.28431372549019607
+    }
+   },
+   "per_question": {
+    "q006": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1637"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1637"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1637"
+      ]
+     }
+    ],
+    "q007": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1284"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1284"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1284"
+      ]
+     }
+    ],
+    "q008": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1635"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1635"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1635"
+      ]
+     }
+    ],
+    "q010": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1670"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1670"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1670"
+      ]
+     }
+    ],
+    "q013": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1349"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1349"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1349"
+      ]
+     }
+    ],
+    "q020": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q025": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-09-18"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-09-18"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-09-18"
+      ]
+     }
+    ],
+    "q029": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-01-02-03-january-through-march-2024-sc-update-c01"
+      ]
+     }
+    ],
+    "q030": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "minutes-2024-07-03",
+       "minutes-2024-08-07",
+       "minutes-2024-07-17"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "minutes-2024-07-03",
+       "minutes-2024-08-07",
+       "minutes-2024-07-17"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "minutes-2024-07-03",
+       "minutes-2024-08-07",
+       "minutes-2024-07-17"
+      ]
+     }
+    ],
+    "q035": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0762-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0762-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0762-c01"
+      ]
+     }
+    ],
+    "q036": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q040": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-44502-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-44502-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-44502-2"
+      ]
+     }
+    ],
+    "q041": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-108104-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-108104-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-108104-1"
+      ]
+     }
+    ],
+    "q048": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-70900-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-70900-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-70900-2"
+      ]
+     }
+    ],
+    "q051": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q052": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-80716-1",
+       "disc-80716-2",
+       "doc-pep-0557-c10"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-80716-1",
+       "disc-80716-2",
+       "doc-pep-0557-c10"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-80716-1",
+       "disc-80716-2",
+       "doc-pep-0557-c10"
+      ]
+     }
+    ],
+    "q053": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ],
+    "q055": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ],
+    "q057": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     }
+    ],
+    "q059": [
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     }
+    ],
+    "q064": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1889",
+       "disc-108673-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1889",
+       "disc-108673-1"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1889",
+       "disc-108673-1"
+      ]
+     }
+    ],
+    "q066": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-58580-1",
+       "pr-1344"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-58580-1",
+       "pr-1344"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-58580-1",
+       "pr-1344"
+      ]
+     }
+    ],
+    "q070": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-10-16"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-10-16"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-09-18",
+       "minutes-2024-10-16"
+      ]
+     }
+    ],
+    "q074": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-04-05-06-april-through-june-19-2024-steering-coun-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-04-05-06-april-through-june-19-2024-steering-coun-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "minutes-2024-04-05-06-april-through-june-19-2024-steering-coun-c01"
+      ]
+     }
+    ],
+    "q078": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1819"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1819"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1819"
+      ]
+     }
+    ],
+    "q079": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1924"
+      ]
+     },
+     {
+      "answered": false,
+      "correct": false,
+      "cited": []
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "pr-1924"
+      ]
+     }
+    ],
+    "q083": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1827"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1827"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1827"
+      ]
+     }
+    ],
+    "q084": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1748"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1748"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-1748"
+      ]
+     }
+    ],
+    "q089": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-562"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-562"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "pr-562"
+      ]
+     }
+    ],
+    "q093": [
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-97456-5"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-97456-5"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": false,
+      "cited": [
+       "disc-97456-5"
+      ]
+     }
+    ],
+    "q096": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-43658-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-43658-2"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "disc-43658-2"
+      ]
+     }
+    ],
+    "q101": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0768-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0768-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0768-c01"
+      ]
+     }
+    ],
+    "q103": [
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0765-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0765-c01"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": true,
+      "cited": [
+       "doc-pep-0765-c01"
+      ]
+     }
+    ],
+    "q107": [
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": true,
+      "cited": []
+     },
+     {
+      "answered": false,
       "correct": true,
       "cited": []
      }

@@ -24,6 +24,24 @@ ANSWER_TEMPERATURE = 0
 
 BASELINE_TOP_K = 3
 DIAGNOSTIC_TOP_K = 50
+# H1: 벡터와 BM25 상위 FUSION_DEPTH개를 RRF(상수 RRF_CONSTANT)로 합친다 (experiments.md)
+FUSION_DEPTH = 50
+RRF_CONSTANT = 60
+# H2: 벡터 상위 RERANK_CANDIDATES개를 ANSWER_MODEL이 0~10점으로 다시 정렬한다
+RERANK_CANDIDATES = 30
+RERANK_MAX_CHARS = 1200
+RERANK_SYSTEM = (
+    "너는 검색 결과를 평가한다. 번호가 붙은 각 자료가 질문에 답하는 데 얼마나 필요한지 0~10점으로 매겨라. "
+    "10점은 답이 직접 들어 있는 자료, 5점은 관련은 있지만 답은 불완전한 자료, 0점은 무관한 자료다. "
+    "질문에 있는 날짜, 이름, 번호 같은 조건이 자료의 내용과 다르면 낮은 점수를 줘라. 모든 번호에 점수를 매겨라."
+)
+RERANK_USER = "[질문]\n{question}\n\n[자료]\n{candidates}"
+# H3: H2의 답을 뒷받침하는 자료를 골라 인용한다
+CITE_SYSTEM = (
+    "질문, 답변, 번호가 붙은 자료가 주어진다. 답변의 내용을 직접 뒷받침하는 자료의 번호만 골라라. "
+    "답변을 확인하는 데 필요 없는 자료는 고르지 마라."
+)
+CITE_USER = "[질문]\n{question}\n\n[답변]\n{answer}\n\n[자료]\n{sources}"
 SENTINEL = "NOT_FOUND_IN_DOCUMENT"
 
 # B0/C2: backend/routers/chat.py의 프롬프트에서 "인수인계서 발췌"만 "사내 자료 발췌"로 바꾼 것
