@@ -19,3 +19,6 @@ build/
 
 # Claude Code 개인 설정 (승인 없이 git 명령 실행 허용)
 .claude/settings.local.json
+
+# 평가용 수집 원본 (재배포하지 않음, 스크립트로 재생성)
+eval/data/
