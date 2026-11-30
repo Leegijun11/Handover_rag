@@ -1,0 +1,72 @@
+"""OpenAI 호출. 모든 호출의 토큰 사용량을 eval/data/runs/usage.jsonl에 남긴다."""
+import json
+import os
+
+from dotenv import load_dotenv
+
+import config
+
+_client = None
+
+
+def client():
+    global _client
+    if _client is None:
+        from openai import OpenAI
+
+        load_dotenv(config.REPO_DIR / ".env", encoding="utf-8-sig")
+        if not os.getenv("OPENAI_API_KEY"):
+            raise SystemExit(f"OPENAI_API_KEY가 없습니다: {config.REPO_DIR / '.env'}")
+        _client = OpenAI(max_retries=6, timeout=120)
+    return _client
+
+
+def _log_usage(purpose: str, model: str, usage) -> dict:
+    row = {
+        "purpose": purpose,
+        "model": model,
+        "input_tokens": getattr(usage, "prompt_tokens", 0) or 0,
+        "output_tokens": getattr(usage, "completion_tokens", 0) or 0,
+    }
+    config.RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    with (config.RUNS_DIR / "usage.jsonl").open("a", encoding="utf-8") as file:
+        file.write(json.dumps(row) + "\n")
+    return row
+
+
+def embed(texts: list[str]) -> list[list[float]]:
+    response = client().embeddings.create(model=config.EMBEDDING_MODEL, input=texts)
+    _log_usage("embed", config.EMBEDDING_MODEL, response.usage)
+    return [item.embedding for item in sorted(response.data, key=lambda item: item.index)]
+
+
+def answer(system: str, user: str) -> str:
+    response = client().chat.completions.create(
+        model=config.ANSWER_MODEL,
+        temperature=config.ANSWER_TEMPERATURE,
+        max_completion_tokens=config.ANSWER_MAX_TOKENS,
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+    )
+    _log_usage("answer", config.ANSWER_MODEL, response.usage)
+    return response.choices[0].message.content or ""
+
+
+def judge(user: str) -> dict:
+    schema = {
+        "type": "object",
+        "properties": {"reason": {"type": "string"}, "correct": {"type": "boolean"}},
+        "required": ["reason", "correct"],
+        "additionalProperties": False,
+    }
+    response = client().chat.completions.create(
+        model=config.JUDGE_MODEL,
+        reasoning_effort=config.JUDGE_REASONING_EFFORT,
+        max_completion_tokens=3000,
+        response_format={"type": "json_schema", "json_schema": {"name": "verdict", "strict": True, "schema": schema}},
+        messages=[{"role": "system", "content": config.JUDGE_SYSTEM}, {"role": "user", "content": user}],
+    )
+    _log_usage("judge", config.JUDGE_MODEL, response.usage)
+    content = response.choices[0].message.content
+    if not content:
+        raise RuntimeError(f"채점 응답이 비었습니다 (finish_reason={response.choices[0].finish_reason})")
+    return json.loads(content)
