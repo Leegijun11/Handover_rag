@@ -1,0 +1,238 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "date": "2026-12-01",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v1",
+   "rater": "project owner (single rater)",
+   "agreement": "14/20",
+   "note": "all 6 disagreements: human correct, LLM incorrect (LLM required details the question did not ask). blind=false items had been mentioned in an earlier report.",
+   "items": [
+    {
+     "no": 1,
+     "id": "q010",
+     "answer_sha256": "0322bf81315e118f",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 2,
+     "id": "q040",
+     "answer_sha256": "f2383291dac7b7d6",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 3,
+     "id": "q066",
+     "answer_sha256": "89f6eeab9ca4a64f",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 4,
+     "id": "q096",
+     "answer_sha256": "9454c22aeff06eab",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 5,
+     "id": "q084",
+     "answer_sha256": "e66bf2b5491630c7",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 6,
+     "id": "q103",
+     "answer_sha256": "22a17d3092f9d600",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 7,
+     "id": "q030",
+     "answer_sha256": "f62e9240fcbbcc43",
+     "human": false,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 8,
+     "id": "q074",
+     "answer_sha256": "cb554a721a32dbbd",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 9,
+     "id": "q052",
+     "answer_sha256": "07070a00ac77837f",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 10,
+     "id": "q064",
+     "answer_sha256": "5e513552969e887d",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 11,
+     "id": "q059",
+     "answer_sha256": "f0703a95afbb9eb3",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 12,
+     "id": "q089",
+     "answer_sha256": "42ef52818ff86f04",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 13,
+     "id": "q006",
+     "answer_sha256": "69ab705b193a81f1",
+     "human": false,
+     "llm": false,
+     "blind": false
+    },
+    {
+     "no": 14,
+     "id": "q036",
+     "answer_sha256": "840d077efd929259",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 15,
+     "id": "q007",
+     "answer_sha256": "858d3589fb9693de",
+     "human": false,
+     "llm": false,
+     "blind": false
+    },
+    {
+     "no": 16,
+     "id": "q041",
+     "answer_sha256": "ad76f0b9a4c21c59",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 17,
+     "id": "q013",
+     "answer_sha256": "e0265001688f987c",
+     "human": true,
+     "llm": true,
+     "blind": false
+    },
+    {
+     "no": 18,
+     "id": "q101",
+     "answer_sha256": "8dcde60eee243a73",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 19,
+     "id": "q083",
+     "answer_sha256": "7a48114879b74829",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 20,
+     "id": "q079",
+     "answer_sha256": "aca7fed8d1c6c28a",
+     "human": true,
+     "llm": false,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "date": "2026-12-01",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v2",
+   "rater": "project owner (single rater)",
+   "agreement": "6/6",
+   "note": "answers not seen when v2 was written; two items revised after the rater saw the full text",
+   "items": [
+    {
+     "no": 1,
+     "id": "q008",
+     "answer_sha256": "b65eaafb6fb49b1b",
+     "human": false,
+     "llm": false,
+     "blind": false
+    },
+    {
+     "no": 2,
+     "id": "q029",
+     "answer_sha256": "bdf52e34f0f9b17e",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 3,
+     "id": "q093",
+     "answer_sha256": "90c6f531ea1c72d5",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "first_human": "ambiguous",
+     "note": "revised after seeing the source post"
+    },
+    {
+     "no": 4,
+     "id": "q035",
+     "answer_sha256": "4b9bcdbd2b5b564b",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "first_human": false,
+     "note": "first mark came from the summary table that abbreviated the chatbot answer; revised after seeing the full answer"
+    },
+    {
+     "no": 5,
+     "id": "q025",
+     "answer_sha256": "1325400b7ce943eb",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 6,
+     "id": "q048",
+     "answer_sha256": "78abd59bf6083c4c",
+     "human": true,
+     "llm": true,
+     "blind": true
+    }
+   ]
+  }
+ ]
+}

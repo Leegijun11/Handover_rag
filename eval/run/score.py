@@ -89,6 +89,13 @@ def judge_prompt(question: dict, answer: str, records: dict) -> str:
     return "\n\n".join(parts)
 
 
+def judge_key(prompt: str) -> str:
+    """채점 모델·추론 강도·지시문·입력이 모두 같을 때만 같은 키."""
+    return hashlib.sha256(
+        f"{config.JUDGE_MODEL}\n{config.JUDGE_REASONING_EFFORT}\n{config.JUDGE_SYSTEM}\n{prompt}".encode()
+    ).hexdigest()
+
+
 class JudgeCache:
     def __init__(self):
         self.path = config.RUNS_DIR / "judge_cache.jsonl"
@@ -100,9 +107,7 @@ class JudgeCache:
 
     def verdict(self, question: dict, answer: str, records: dict, origin: str) -> bool:
         prompt = judge_prompt(question, answer, records)
-        key = hashlib.sha256(
-            f"{config.JUDGE_MODEL}\n{config.JUDGE_REASONING_EFFORT}\n{config.JUDGE_SYSTEM}\n{prompt}".encode()
-        ).hexdigest()
+        key = judge_key(prompt)
         if key not in self.items:
             result = llm.judge(prompt)
             row = {"key": key, "id": question["id"], "origin": origin, "model": config.JUDGE_MODEL,

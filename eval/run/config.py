@@ -40,14 +40,16 @@ CLOSED_BOOK_SYSTEM = (
     f'확실히 알지 못하면 다른 말 없이 정확히 "{SENTINEL}" 라고만 답하라. 추측하거나 지어내지 마라.'
 )
 
+# v2 (2026-12-01): 사람 판정과의 일치율이 v1에서 70%였다. 기준은 프로젝트 소유자가 승인 (PROTOCOL.md 4.1)
 JUDGE_SYSTEM = (
-    "You grade a chatbot answer against a reference answer.\n"
-    "Set correct=true only if the chatbot answer states the key facts of the reference answer "
-    "(names, dates, numbers, status, reasons) and does not contradict them. "
-    "Extra information is acceptable if it does not contradict the reference. "
+    "You grade a chatbot answer. The reference answer is the source of truth.\n"
+    "Set correct=true if the chatbot answer correctly answers what the question asks. "
+    "Details that appear in the reference answer but are not asked by the question may be omitted.\n"
+    "Set correct=false if any item the question asks for is missing or wrong, "
+    "or if the answer adds a statement that contradicts the reference answer.\n"
     "Ignore language (Korean or English), wording and style.\n"
     "If reference items are listed, the answer must identify all of them and must not add wrong ones.\n"
-    "An answer that is vague, partial on a key fact, or only restates the question is incorrect."
+    "An answer that is vague about an asked item, or only restates the question, is incorrect."
 )
 
 
