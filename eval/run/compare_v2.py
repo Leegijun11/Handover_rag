@@ -1,7 +1,7 @@
 """두 구성을 PROTOCOL_v2.md 6장의 dev2 채택 조건으로 비교한다 (score.py를 먼저 실행).
 
-  J2, J3: 근거 F1 평균이 높고 3회 범위가 겹치지 않는다
-  J1    : 정확도 평균이 높고 3회 범위가 겹치지 않으며, 근거 F1 평균이 2%p 넘게 낮아지지 않는다
+  J2, J3, K3: 근거 F1 평균이 높고 3회 범위가 겹치지 않는다
+  J1, K1, K2: 정확도 평균이 높고 3회 범위가 겹치지 않으며, 근거 F1 평균이 2%p 넘게 낮아지지 않는다
   공통  : 과잉 거절률이 10%p를 넘게 나빠지지 않는다
 
 실행: python compare_v2.py H3 J1 [--split dev2]
@@ -12,7 +12,7 @@ import json
 import config
 from compare import per_question_f1
 
-ACCURACY_JUDGED = {"J1"}
+ACCURACY_JUDGED = {"J1", "K1", "K2"}
 
 
 def per_question_accuracy(entry: dict) -> dict[str, float]:

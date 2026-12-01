@@ -25,9 +25,9 @@ def answer_hash(prompt: str) -> str:
     return hashlib.sha256(prompt.split("Chatbot answer:\n", 1)[1].encode()).hexdigest()[:16]
 
 
-def pick(rows: list[dict], checked: list[dict], sample: int) -> list[dict]:
+def pick(rows: list[dict], checked: list[dict], sample: int, any_question: bool = False) -> list[dict]:
     seen_answers = {(item["id"], item["answer_sha256"]) for item in checked}
-    seen_ids = {item["id"] for item in checked}
+    seen_ids = set() if any_question else {item["id"] for item in checked}
     unseen = [r for r in rows if (r["id"], answer_hash(r["prompt"])) not in seen_answers]
     fresh = [r for r in unseen if r["id"] not in seen_ids]
     by_question: dict[str, list[dict]] = {}
@@ -63,6 +63,8 @@ def main() -> None:
     parser.add_argument("--split", choices=list(config.QUESTION_FILES), help="이 split의 답만 뽑는다")
     parser.add_argument("--configs", nargs="+", default=["B0", "H3"], help="--split과 함께 쓴다")
     parser.add_argument("--exclude", nargs="*", default=[], help="뺄 질문 ID (문제 오류 등)")
+    parser.add_argument("--any-question", action="store_true",
+                        help="전에 확인한 질문도 새 답이면 뽑는다 (답변 모델을 바꾼 뒤의 확인)")
     args = parser.parse_args()
     cache = score.JudgeCache()
     if args.split:
@@ -73,7 +75,7 @@ def main() -> None:
     if not rows:
         raise SystemExit("지금 지시문으로 채점한 결과가 없습니다. 먼저 score.py를 실행하세요.")
     rounds = json.loads(LOG_PATH.read_text(encoding="utf-8"))["rounds"] if LOG_PATH.exists() else []
-    picked = pick(rows, [item for r in rounds for item in r["items"]], args.sample)
+    picked = pick(rows, [item for r in rounds for item in r["items"]], args.sample, args.any_question)
     if not picked:
         raise SystemExit("확인하지 않은 답이 없습니다.")
     output = REVIEW_DIR / f"judge_check_round{len(rounds) + 1}.md"

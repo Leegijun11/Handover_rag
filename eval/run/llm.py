@@ -40,15 +40,17 @@ def embed(texts: list[str]) -> list[list[float]]:
     return [item.embedding for item in sorted(response.data, key=lambda item: item.index)]
 
 
-def answer(system: str, user: str) -> str:
+def answer(system: str, user: str, model: str = config.ANSWER_MODEL) -> str:
     response = client().chat.completions.create(
-        model=config.ANSWER_MODEL,
-        temperature=config.ANSWER_TEMPERATURE,
-        max_completion_tokens=config.ANSWER_MAX_TOKENS,
+        model=model,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        **config.ANSWER_PARAMS[model],
     )
-    _log_usage("answer", config.ANSWER_MODEL, response.usage)
-    return response.choices[0].message.content or ""
+    _log_usage("answer", model, response.usage)
+    content = response.choices[0].message.content or ""
+    if not content and response.choices[0].finish_reason == "length":  # 추론이 출력 상한을 다 쓴 경우
+        raise RuntimeError(f"답변이 비었습니다 ({model}, finish_reason=length)")
+    return content
 
 
 def score_candidates(user: str) -> list[dict]:

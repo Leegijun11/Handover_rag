@@ -29,7 +29,7 @@ CORPORA = {
 
 
 # 구성별로 다른 레코드를 쓰는 경우 (적지 않은 구성은 split의 자료를 쓴다)
-CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1", "J3": "python_j1"}
+CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1", "J3": "python_j1", "K1": "python_j1"}
 
 
 def corpus_of(split: str) -> str:
@@ -46,6 +46,14 @@ JUDGE_MODEL = "gpt-6-luna"
 JUDGE_REASONING_EFFORT = "low"
 ANSWER_MAX_TOKENS = 500
 ANSWER_TEMPERATURE = 0
+# K1: 답변 모델만 바꾼다. 이 모델은 추론을 켜면 temperature=0을 받지 않아 온도는 기본값이다 (experiments.md)
+K1_ANSWER_MODEL = "gpt-6.1-terra"
+ANSWER_PARAMS = {
+    ANSWER_MODEL: {"temperature": ANSWER_TEMPERATURE, "max_completion_tokens": ANSWER_MAX_TOKENS},
+    K1_ANSWER_MODEL: {"reasoning_effort": "low", "max_completion_tokens": 3000},
+}
+# 답변 모델이 다른 구성 (적지 않은 구성은 ANSWER_MODEL)
+CONFIG_ANSWER_MODEL = {"K1": K1_ANSWER_MODEL}
 
 BASELINE_TOP_K = 3
 DIAGNOSTIC_TOP_K = 50
