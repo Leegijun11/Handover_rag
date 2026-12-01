@@ -101,6 +101,56 @@ def select_sources(user: str) -> list[int]:
     return json.loads(content)["used"]
 
 
+def plan_search(user: str) -> dict:
+    """{"need_more": bool, "query": str}"""
+    schema = {
+        "type": "object",
+        "properties": {"need_more": {"type": "boolean"}, "query": {"type": "string"}},
+        "required": ["need_more", "query"],
+        "additionalProperties": False,
+    }
+    response = client().chat.completions.create(
+        model=config.ANSWER_MODEL,
+        temperature=config.ANSWER_TEMPERATURE,
+        max_completion_tokens=300,
+        response_format={"type": "json_schema", "json_schema": {"name": "search", "strict": True, "schema": schema}},
+        messages=[{"role": "system", "content": config.SECOND_SYSTEM}, {"role": "user", "content": user}],
+    )
+    _log_usage("plan", config.ANSWER_MODEL, response.usage)
+    content = response.choices[0].message.content
+    if not content or response.choices[0].finish_reason == "length":
+        raise RuntimeError(f"추가 검색 판단 응답이 비었거나 잘렸습니다 (finish_reason={response.choices[0].finish_reason})")
+    return json.loads(content)
+
+
+def check_items(user: str) -> dict:
+    """{"items": [{"item": str, "found": bool}], "query": str}"""
+    item = {
+        "type": "object",
+        "properties": {"item": {"type": "string"}, "found": {"type": "boolean"}},
+        "required": ["item", "found"],
+        "additionalProperties": False,
+    }
+    schema = {
+        "type": "object",
+        "properties": {"items": {"type": "array", "items": item}, "query": {"type": "string"}},
+        "required": ["items", "query"],
+        "additionalProperties": False,
+    }
+    response = client().chat.completions.create(
+        model=config.ANSWER_MODEL,
+        temperature=config.ANSWER_TEMPERATURE,
+        max_completion_tokens=1000,
+        response_format={"type": "json_schema", "json_schema": {"name": "check", "strict": True, "schema": schema}},
+        messages=[{"role": "system", "content": config.SECOND_ITEMS_SYSTEM}, {"role": "user", "content": user}],
+    )
+    _log_usage("plan", config.ANSWER_MODEL, response.usage)
+    content = response.choices[0].message.content
+    if not content or response.choices[0].finish_reason == "length":
+        raise RuntimeError(f"항목 확인 응답이 비었거나 잘렸습니다 (finish_reason={response.choices[0].finish_reason})")
+    return json.loads(content)
+
+
 def judge(user: str) -> dict:
     schema = {
         "type": "object",

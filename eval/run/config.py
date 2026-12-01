@@ -29,7 +29,7 @@ CORPORA = {
 
 
 # 구성별로 다른 레코드를 쓰는 경우 (적지 않은 구성은 split의 자료를 쓴다)
-CONFIG_CORPUS = {"J1": "python_j1"}
+CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1"}
 
 
 def corpus_of(split: str) -> str:
@@ -68,6 +68,23 @@ CITE_SYSTEM = (
 )
 CITE_USER = "[질문]\n{question}\n\n[답변]\n{answer}\n\n[자료]\n{sources}"
 SENTINEL = "NOT_FOUND_IN_DOCUMENT"
+# J2: 상위 자료만으로 답이 모자라면 검색어를 만들어 한 번 더 검색한다 (experiments.md)
+SECOND_KEEP_FIRST = 10  # 첫 검색의 재정렬 상위에서 남기는 수. 나머지 자리는 두 번째 검색 결과로 채운다
+SECOND_SYSTEM = (
+    "질문과, 지금까지 찾은 번호가 붙은 자료가 주어진다. 이 자료만으로 질문이 묻는 것을 모두 답할 수 있으면 "
+    "need_more=false, query는 빈 문자열로 답하라. 묻는 것 중 자료에 없는 부분이 있고 자료에 나온 단서로 다른 "
+    "자료를 더 찾아야 하면 need_more=true로 하고, 빠진 부분이 들어 있을 자료를 찾는 검색어를 query에 써라. "
+    "검색어는 자료에 쓰인 언어로 쓰고, 자료에서 알게 된 이름, 번호, 제목을 넣어라."
+)
+SECOND_USER = "[질문]\n{question}\n\n[자료]\n{sources}"
+# J2b: 항목별로 확인하게 하고, 다시 검색할지는 코드가 정한다
+SECOND_ITEMS_SYSTEM = (
+    "질문과, 지금까지 찾은 번호가 붙은 자료가 주어진다. 먼저 질문을 항목으로 나눠라. 질문이 알려 달라는 것 "
+    "각각, 그리고 질문의 대상을 특정하는 조건(언제 무슨 일이 있었는지, 누가 무엇을 했는지 등) 각각이 하나의 "
+    "항목이다. 항목의 내용이 자료에 직접 적혀 있을 때만 found=true로 하고, 짐작하거나 네가 아는 지식으로 "
+    "채우지 마라. found=false인 항목이 있으면 그 내용이 들어 있을 자료를 찾는 검색어를 query에 써라. 검색어는 "
+    "자료에 쓰인 언어로 쓰고, 자료에서 알게 된 이름, 번호, 제목을 넣어라. 모든 항목이 true면 query는 빈 문자열이다."
+)
 
 # B0/C2: backend/routers/chat.py의 프롬프트에서 "인수인계서 발췌"만 "사내 자료 발췌"로 바꾼 것
 ANSWER_SYSTEM = (

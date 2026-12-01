@@ -10,6 +10,8 @@
 챗봇 쪽 함수에는 질문 문장만 전달한다. C2만 예외로 정답 근거를 받는다.
 
   J1: H3와 같은 과정(재정렬 → 답변 → 인용 선택)을 J1 레코드로 실행 (PROTOCOL_v2.md)
+  J2: J1 결과에서 시작해, 자료가 모자라면 검색어를 만들어 한 번 더 검색 (J1 실행 결과가 있어야 함)
+  J2b: J2에서 "모자란가"의 판단만 항목별 확인으로 바꿈
 
 실행: python run.py --split dev --configs B0 C1 C2 --runs 3
 """
@@ -20,8 +22,9 @@ import config
 import index
 import llm
 
-CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1")
+CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1", "J2", "J2b")
 RETRIEVAL_CONFIGS = ("B0", "H1", "H2", "J1")  # 검색이 필요한 구성
+BUILDS_ON = {"H3": "H2", "J2": "J1", "J2b": "J1"}  # 앞선 구성의 같은 회차 결과에서 시작하는 구성
 
 
 def refused(text: str) -> bool:
@@ -92,6 +95,40 @@ def cite(question: str, base: dict, records: dict) -> dict:
     return {**result, "cited": [top[n - 1] for n in sorted(set(used)) if 1 <= n <= len(top)]}
 
 
+def plan_once(user: str) -> tuple[str, dict]:
+    """J2: LLM이 더 필요한지 한 번에 답한다. (검색어 또는 빈 문자열, 판단 기록)"""
+    plan = llm.plan_search(user)
+    return plan["query"].strip() if plan["need_more"] else "", {}
+
+
+def plan_by_items(user: str) -> tuple[str, dict]:
+    """J2b: 항목별 확인 결과에 없는 것이 있을 때만 검색어를 쓴다."""
+    plan = llm.check_items(user)
+    missing = any(not item["found"] for item in plan["items"])
+    return plan["query"].strip() if missing else "", {"items": plan["items"]}
+
+
+PLANNERS = {"J2": plan_once, "J2b": plan_by_items}
+
+
+def second_search(q: dict, base: dict, records: dict, matrix, ids: list[str], planner) -> dict:
+    """base(J1 결과)의 상위 자료가 모자라면 검색어를 만들어 한 번 더 찾고, 후보를 합쳐 다시 답한다."""
+    question = q["question"]
+    top = base["retrieved"][: config.BASELINE_TOP_K]
+    listing = "\n\n".join(f"### 자료 {n}\n{records[i]['text']}" for n, i in enumerate(top, 1))
+    query, note = planner(config.SECOND_USER.format(question=question, sources=listing))
+    if not query:
+        return {**base, "second_query": None, **note}
+    exclude = f"disc-{q['exclude_topic']}-" if "exclude_topic" in q else None
+    found = index.search(matrix, ids, llm.embed([query])[0], config.RERANK_CANDIDATES, exclude)
+    kept = base["retrieved"][: config.SECOND_KEEP_FIRST]
+    added = [i for i in found if i not in kept][: config.RERANK_CANDIDATES - len(kept)]
+    ordered, scores = rerank(question, kept + added, records)
+    rest = [i for i in base["retrieved"] if i not in ordered]
+    answered = run_b0(question, (ordered + rest)[: config.DIAGNOSTIC_TOP_K], records)
+    return {**cite(question, answered, records), "scores": scores, "second_query": query, **note}
+
+
 def run_c1(question: str) -> dict:
     text = llm.answer(config.CLOSED_BOOK_SYSTEM, question)
     return {"answered": not refused(text), "answer": text, "cited": []}
@@ -119,6 +156,7 @@ def main() -> None:
     records = config.load_records()
     questions = config.load_questions(args.split)
     retrieved = retrieve(args.configs, questions, records)
+    matrix, ids = index.load_index() if set(args.configs) & set(PLANNERS) else (None, [])
 
     for name in args.configs:
         for run_number in range(1, args.runs + 1):
@@ -130,14 +168,16 @@ def main() -> None:
             todo = [q for q in questions if q["id"] not in done and (name != "C2" or q["answerable"])]
             print(f"{name} run{run_number}: {len(todo)}문항 (이미 완료 {len(done)})", flush=True)
             base = {}
-            if name == "H3":
-                source = path.with_name(f"H2_run{run_number}.jsonl")
+            if name in BUILDS_ON:
+                source = path.with_name(f"{BUILDS_ON[name]}_run{run_number}.jsonl")
                 if not source.exists():
-                    raise SystemExit(f"H3에는 {source.name}이 필요합니다. H2를 먼저 실행하세요.")
+                    raise SystemExit(f"{name}에는 {source.name}이 필요합니다. {BUILDS_ON[name]}를 먼저 실행하세요.")
                 base = {row["id"]: row for row in map(json.loads, source.read_text(encoding="utf-8").splitlines())}
             for q in todo:
                 if name == "H3":
                     result = cite(q["question"], base[q["id"]], records)
+                elif name in PLANNERS:
+                    result = second_search(q, base[q["id"]], records, matrix, ids, PLANNERS[name])
                 elif name == "J1":
                     ordered, scores = rerank(q["question"], retrieved[name][q["id"]], records)
                     answered = run_b0(q["question"], ordered, records)
