@@ -1,0 +1,987 @@
+{
+ "split": "unseen",
+ "judge": "gpt-6-luna",
+ "configs": {
+  "B0": {
+   "overall": {
+    "runs": 3,
+    "n": 12,
+    "evidence_f1": {
+     "mean": 0.08333333333333333,
+     "min": 0.08333333333333333,
+     "max": 0.08333333333333333
+    },
+    "accuracy": null,
+    "correct_refusal": null,
+    "over_refusal": {
+     "mean": 0.9166666666666666,
+     "min": 0.9166666666666666,
+     "max": 0.9166666666666666
+    }
+   },
+   "by_type": {
+    "unseen": {
+     "runs": 3,
+     "n": 12,
+     "evidence_f1": {
+      "mean": 0.08333333333333333,
+      "min": 0.08333333333333333,
+      "max": 0.08333333333333333
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.9166666666666666,
+      "min": 0.9166666666666666,
+      "max": 0.9166666666666666
+     }
+    }
+   },
+   "groups": {
+    "single_gold": {
+     "runs": 3,
+     "n": 11,
+     "evidence_f1": {
+      "mean": 0.0909090909090909,
+      "min": 0.09090909090909091,
+      "max": 0.09090909090909091
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.9090909090909091,
+      "min": 0.9090909090909091,
+      "max": 0.9090909090909091
+     }
+    },
+    "multi_gold": {
+     "runs": 3,
+     "n": 1,
+     "evidence_f1": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    },
+    "excluding_memory_solvable": {
+     "runs": 3,
+     "n": 12,
+     "evidence_f1": {
+      "mean": 0.08333333333333333,
+      "min": 0.08333333333333333,
+      "max": 0.08333333333333333
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.9166666666666666,
+      "min": 0.9166666666666666,
+      "max": 0.9166666666666666
+     }
+    }
+   },
+   "retrieval": {
+    "hit@10": 0.5,
+    "hit@3": 0.3333333333333333,
+    "hit@50": 0.75,
+    "hit_by_gold_source": {
+     "doc": {
+      "hit@10": 0.5,
+      "hit@3": 0.3333333333333333,
+      "hit@50": 0.75,
+      "n": 12
+     }
+    },
+    "recall@10": 0.5,
+    "recall@3": 0.3333333333333333,
+    "recall@50": 0.75,
+    "top3_source_share": {
+     "disc": 0.2222222222222222,
+     "doc": 0.6944444444444444,
+     "pr": 0.08333333333333333
+    }
+   },
+   "per_question": {
+    "u001": [
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-pull-request-lifecycle-c22"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-pull-request-lifecycle-c22"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-pull-request-lifecycle-c22"
+      ]
+     }
+    ],
+    "u002": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u003": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u004": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u005": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u006": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u007": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u008": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u009": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u010": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u011": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u012": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ]
+   }
+  },
+  "H2": {
+   "overall": {
+    "runs": 3,
+    "n": 12,
+    "evidence_f1": {
+     "mean": 0.13888888888888887,
+     "min": 0.08333333333333333,
+     "max": 0.16666666666666666
+    },
+    "accuracy": null,
+    "correct_refusal": null,
+    "over_refusal": {
+     "mean": 0.7777777777777778,
+     "min": 0.75,
+     "max": 0.8333333333333334
+    }
+   },
+   "by_type": {
+    "unseen": {
+     "runs": 3,
+     "n": 12,
+     "evidence_f1": {
+      "mean": 0.13888888888888887,
+      "min": 0.08333333333333333,
+      "max": 0.16666666666666666
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.7777777777777778,
+      "min": 0.75,
+      "max": 0.8333333333333334
+     }
+    }
+   },
+   "groups": {
+    "single_gold": {
+     "runs": 3,
+     "n": 11,
+     "evidence_f1": {
+      "mean": 0.15151515151515152,
+      "min": 0.09090909090909091,
+      "max": 0.18181818181818182
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.7575757575757577,
+      "min": 0.7272727272727273,
+      "max": 0.8181818181818182
+     }
+    },
+    "multi_gold": {
+     "runs": 3,
+     "n": 1,
+     "evidence_f1": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    },
+    "excluding_memory_solvable": {
+     "runs": 3,
+     "n": 12,
+     "evidence_f1": {
+      "mean": 0.13888888888888887,
+      "min": 0.08333333333333333,
+      "max": 0.16666666666666666
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.7777777777777778,
+      "min": 0.75,
+      "max": 0.8333333333333334
+     }
+    }
+   },
+   "retrieval": {
+    "hit@10": 0.6666666666666666,
+    "hit@3": 0.5833333333333334,
+    "hit@50": 0.75,
+    "hit_by_gold_source": {
+     "doc": {
+      "hit@10": 0.6666666666666666,
+      "hit@3": 0.5833333333333334,
+      "hit@50": 0.75,
+      "n": 12
+     }
+    },
+    "recall@10": 0.6666666666666666,
+    "recall@3": 0.5833333333333334,
+    "recall@50": 0.75,
+    "top3_source_share": {
+     "disc": 0.037037037037037035,
+     "doc": 0.9074074074074074,
+     "pr": 0.05555555555555555
+    }
+   },
+   "per_question": {
+    "u001": [
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-pull-request-lifecycle-c22"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-pull-request-lifecycle-c22"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-pull-request-lifecycle-c22"
+      ]
+     }
+    ],
+    "u002": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u003": [
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-git-boot-camp-c08"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-git-boot-camp-c08"
+      ]
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u004": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u005": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u006": [
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-pep-0506-c05"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-pep-0506-c05"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-pep-0506-c05"
+      ]
+     }
+    ],
+    "u007": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u008": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u009": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u010": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u011": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u012": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ]
+   }
+  },
+  "H3": {
+   "overall": {
+    "runs": 3,
+    "n": 12,
+    "evidence_f1": {
+     "mean": 0.19444444444444442,
+     "min": 0.13888888888888887,
+     "max": 0.2222222222222222
+    },
+    "accuracy": null,
+    "correct_refusal": null,
+    "over_refusal": {
+     "mean": 0.7777777777777778,
+     "min": 0.75,
+     "max": 0.8333333333333334
+    }
+   },
+   "by_type": {
+    "unseen": {
+     "runs": 3,
+     "n": 12,
+     "evidence_f1": {
+      "mean": 0.19444444444444442,
+      "min": 0.13888888888888887,
+      "max": 0.2222222222222222
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.7777777777777778,
+      "min": 0.75,
+      "max": 0.8333333333333334
+     }
+    }
+   },
+   "groups": {
+    "single_gold": {
+     "runs": 3,
+     "n": 11,
+     "evidence_f1": {
+      "mean": 0.21212121212121207,
+      "min": 0.1515151515151515,
+      "max": 0.2424242424242424
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.7575757575757577,
+      "min": 0.7272727272727273,
+      "max": 0.8181818181818182
+     }
+    },
+    "multi_gold": {
+     "runs": 3,
+     "n": 1,
+     "evidence_f1": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    },
+    "excluding_memory_solvable": {
+     "runs": 3,
+     "n": 12,
+     "evidence_f1": {
+      "mean": 0.19444444444444442,
+      "min": 0.13888888888888887,
+      "max": 0.2222222222222222
+     },
+     "accuracy": null,
+     "correct_refusal": null,
+     "over_refusal": {
+      "mean": 0.7777777777777778,
+      "min": 0.75,
+      "max": 0.8333333333333334
+     }
+    }
+   },
+   "retrieval": {
+    "hit@10": 0.6666666666666666,
+    "hit@3": 0.5833333333333334,
+    "hit@50": 0.75,
+    "hit_by_gold_source": {
+     "doc": {
+      "hit@10": 0.6666666666666666,
+      "hit@3": 0.5833333333333334,
+      "hit@50": 0.75,
+      "n": 12
+     }
+    },
+    "recall@10": 0.6666666666666666,
+    "recall@3": 0.5833333333333334,
+    "recall@50": 0.75,
+    "top3_source_share": {
+     "disc": 0.037037037037037035,
+     "doc": 0.9074074074074074,
+     "pr": 0.05555555555555555
+    }
+   },
+   "per_question": {
+    "u001": [
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-pull-request-lifecycle-c22"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-pull-request-lifecycle-c22"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-pull-request-lifecycle-c22"
+      ]
+     }
+    ],
+    "u002": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u003": [
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-git-boot-camp-c08"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-devguide-getting-started-git-boot-camp-c08"
+      ]
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u004": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u005": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u006": [
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-pep-0506-c05",
+       "doc-pep-0506-c06"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-pep-0506-c05",
+       "doc-pep-0506-c06"
+      ]
+     },
+     {
+      "answered": true,
+      "correct": null,
+      "cited": [
+       "doc-pep-0506-c05",
+       "doc-pep-0506-c06"
+      ]
+     }
+    ],
+    "u007": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u008": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u009": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u010": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u011": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ],
+    "u012": [
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     },
+     {
+      "answered": false,
+      "correct": null,
+      "cited": []
+     }
+    ]
+   }
+  }
+ },
+ "memory_solvable": []
+}
