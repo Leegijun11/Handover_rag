@@ -22,9 +22,14 @@ PROTECTED_SPLITS = {"final", "unseen", "company", "test2"}  # --allow-final 없�
 # 자료 묶음(corpus): split "company"만 다른 회사 자료를 쓴다
 CORPORA = {
     "python": (RECORDS_PATH, INDEX_DIR),
+    "python_j1": (EVAL_DIR / "data" / "records_j1" / "records.jsonl", EVAL_DIR / "data" / "index_j1"),
     "company": (EVAL_DIR / "data" / "external" / "enterpriserag" / "records.jsonl",
                 EVAL_DIR / "data" / "external" / "enterpriserag" / "index"),
 }
+
+
+# 구성별로 다른 레코드를 쓰는 경우 (적지 않은 구성은 split의 자료를 쓴다)
+CONFIG_CORPUS = {"J1": "python_j1"}
 
 
 def corpus_of(split: str) -> str:

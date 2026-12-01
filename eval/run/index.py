@@ -5,6 +5,8 @@ ChromaDB의 근사 검색 대신 numpy 정확 검색을 써서 매번 같은 결
 
 실행: python index.py            (색인 생성, 중단 후 다시 실행하면 이어서 한다)
       python index.py --estimate (API 호출 없이 규모만 확인)
+      python index.py --corpus python_j1 --reuse python
+          (본문이 같은 레코드와 질문 임베딩은 가져오고, 바뀐 레코드만 새로 임베딩)
 """
 import argparse
 import hashlib
@@ -70,6 +72,30 @@ def build() -> None:
     print("색인 완료")
 
 
+def build_from(source: str) -> None:
+    """source 색인에서 본문이 같은 레코드의 임베딩을 가져온다. 순서는 source와 같게 해 동점 처리도 같게 한다."""
+    target = (config.RECORDS_PATH, config.INDEX_DIR)
+    config.select_corpus(source)
+    old_matrix, old_ids = load_index()
+    old_records = config.load_records()
+    query_cache = (config.INDEX_DIR / "query_cache.json").read_text(encoding="utf-8")
+    config.RECORDS_PATH, config.INDEX_DIR = target
+    records = config.load_records()
+    if set(records) != set(old_ids):
+        raise SystemExit("두 자료의 레코드 ID가 다릅니다.")
+    if _paths()[2].exists():
+        raise SystemExit(f"이미 색인이 있습니다: {config.INDEX_DIR}")
+    matrix = old_matrix.copy()
+    changed = [n for n, i in enumerate(old_ids) if records[i]["text"] != old_records[i]["text"]]
+    print(f"레코드 {len(old_ids)}개 중 {len(changed)}개만 새로 임베딩", flush=True)
+    for start in range(0, len(changed), BATCH):
+        rows = changed[start : start + BATCH]
+        matrix[rows] = np.asarray(llm.embed([records[old_ids[n]]["text"] for n in rows]), dtype=np.float32)
+    _save(matrix, old_ids, records_hash())
+    (config.INDEX_DIR / "query_cache.json").write_text(query_cache, encoding="utf-8")
+    print("색인 완료")
+
+
 def search(matrix: np.ndarray, ids: list[str], query: list[float], k: int, exclude_prefix: str | None = None) -> list[str]:
     scores = matrix @ np.asarray(query, dtype=np.float32)
     order = np.argsort(-scores, kind="stable")
@@ -102,6 +128,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--estimate", action="store_true")
     parser.add_argument("--corpus", choices=list(config.CORPORA), default="python")
+    parser.add_argument("--reuse", choices=list(config.CORPORA))
     args = parser.parse_args()
     config.select_corpus(args.corpus)
     if args.estimate:
@@ -110,7 +137,10 @@ def main() -> None:
         tokens = characters / 3.6
         print(f"레코드 {len(records)}개, {characters:,}자, 약 {tokens / 1e6:.1f}M 토큰, 약 ${tokens / 1e6 * 0.02:.2f}")
         return
-    build()
+    if args.reuse:
+        build_from(args.reuse)
+    else:
+        build()
 
 
 if __name__ == "__main__":

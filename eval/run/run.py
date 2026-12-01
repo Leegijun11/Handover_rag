@@ -9,6 +9,8 @@
 
 챗봇 쪽 함수에는 질문 문장만 전달한다. C2만 예외로 정답 근거를 받는다.
 
+  J1: H3와 같은 과정(재정렬 → 답변 → 인용 선택)을 J1 레코드로 실행 (PROTOCOL_v2.md)
+
 실행: python run.py --split dev --configs B0 C1 C2 --runs 3
 """
 import argparse
@@ -18,8 +20,8 @@ import config
 import index
 import llm
 
-CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3")
-RETRIEVAL_CONFIGS = ("B0", "H1", "H2")  # 검색 후 상위 3개로 답하고 1위를 인용하는 구성
+CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1")
+RETRIEVAL_CONFIGS = ("B0", "H1", "H2", "J1")  # 검색이 필요한 구성
 
 
 def refused(text: str) -> bool:
@@ -47,7 +49,7 @@ def retrieve(names: list[str], questions: list[dict], records: dict) -> dict[str
     for q in questions:
         exclude = f"disc-{q['exclude_topic']}-" if "exclude_topic" in q else None
         vector = vectors[q["question"]]
-        for name in ("B0", "H2"):  # H2의 후보는 B0와 같고, 순위는 실행할 때 LLM이 바꾼다
+        for name in ("B0", "H2", "J1"):  # H2·J1의 후보는 벡터 검색이고, 순위는 실행할 때 LLM이 바꾼다
             if name in wanted:
                 result[name][q["id"]] = index.search(matrix, ids, vector, config.DIAGNOSTIC_TOP_K, exclude)
         if "H1" in wanted:
@@ -110,7 +112,10 @@ def main() -> None:
     if args.split in config.PROTECTED_SPLITS and not args.allow_final:
         raise SystemExit(f"'{args.split}'는 구성을 확정한 뒤에만 실행합니다. 정말이면 --allow-final")
 
-    config.select_corpus(config.corpus_of(args.split))
+    corpora = {config.CONFIG_CORPUS.get(name, config.corpus_of(args.split)) for name in args.configs}
+    if len(corpora) != 1:
+        raise SystemExit(f"한 번에는 같은 자료를 쓰는 구성만 실행합니다: {sorted(corpora)}")
+    config.select_corpus(corpora.pop())
     records = config.load_records()
     questions = config.load_questions(args.split)
     retrieved = retrieve(args.configs, questions, records)
@@ -133,6 +138,10 @@ def main() -> None:
             for q in todo:
                 if name == "H3":
                     result = cite(q["question"], base[q["id"]], records)
+                elif name == "J1":
+                    ordered, scores = rerank(q["question"], retrieved[name][q["id"]], records)
+                    answered = run_b0(q["question"], ordered, records)
+                    result = {**cite(q["question"], answered, records), "scores": scores}
                 elif name == "H2":
                     ordered, scores = rerank(q["question"], retrieved[name][q["id"]], records)
                     result = {**run_b0(q["question"], ordered, records), "scores": scores}

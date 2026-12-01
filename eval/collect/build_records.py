@@ -8,8 +8,10 @@
 - text       : 검색과 답변에 쓰는 본문 (상태·작성자·날짜 같은 속성을 앞에 붙인다)
 - meta       : 출처 URL, 작성자 등 (검색 본문에는 넣지 않는다)
 
-실행: python build_records.py  ->  eval/data/records/records.jsonl
+실행: python build_records.py                       ->  eval/data/records/records.jsonl     (1차)
+      python build_records.py --explicit-pr-status  ->  eval/data/records_j1/records.jsonl  (2차 J1)
 """
+import argparse
 import collections
 import json
 import re
@@ -18,6 +20,7 @@ from pathlib import Path
 from common import EVAL_DIR, RAW_DIR, read_jsonl
 
 OUTPUT = EVAL_DIR / "data" / "records" / "records.jsonl"
+OUTPUT_J1 = EVAL_DIR / "data" / "records_j1" / "records.jsonl"
 MAX_CHARS = 1800          # 문서 조각 크기 상한
 MAX_RECORD_CHARS = 6000   # PR·토론 글 한 개의 길이 상한
 URL_PATTERN = re.compile(r"https?://[^\s)>\]\"'`]+")
@@ -106,19 +109,32 @@ def doc_records(chunks: list[str], base_id: str, meta: dict) -> list[dict]:
 
 
 # ---------- PR ----------
-def build_prs() -> list[dict]:
+def pr_state_lines(status: str, closed_at: str | None, explicit: bool) -> tuple[str, str | None]:
+    """(상태 줄, 날짜 줄). explicit이면 병합 여부가 말로 드러나게 적는다 (PROTOCOL_v2.md J1).
+
+    병합한 PR은 GitHub에서 병합과 동시에 닫히므로 닫은 날이 병합일이다.
+    """
+    status_line = f"Status: {status}"
+    if explicit and status == "closed":
+        status_line = "Status: closed without merging (not merged)"
+    label = "Merged" if explicit and status == "merged" else "Closed"
+    return status_line, f"{label}: {closed_at[:10]}" if closed_at else None
+
+
+def build_prs(explicit_status: bool = False) -> list[dict]:
     records = []
     for pr in read_jsonl(RAW_DIR / "prs" / "devguide_prs.jsonl"):
         status = "merged" if pr["merged"] else pr["state"]
         body, _ = clip(HTML_COMMENT.sub("", pr["body"]).strip())
+        status_line, date_line = pr_state_lines(status, pr["closed_at"], explicit_status)
         header = [
             f"[PR #{pr['number']}] {pr['title']}",
-            f"Status: {status}",
+            status_line,
             f"Author: {pr['user']}",
             f"Created: {pr['created_at'][:10]}",
         ]
-        if pr["closed_at"]:
-            header.append(f"Closed: {pr['closed_at'][:10]}")
+        if date_line:
+            header.append(date_line)
         if pr["labels"]:
             header.append("Labels: " + ", ".join(pr["labels"]))
         text = "\n".join(header) + ("\n\n" + body if body else "")
@@ -267,7 +283,12 @@ def build_steering_council() -> list[dict]:
 
 
 def main() -> None:
-    builders = [build_prs, build_discussions, build_devguide_docs, build_peps, build_steering_council]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--explicit-pr-status", action="store_true")
+    args = parser.parse_args()
+    output = OUTPUT_J1 if args.explicit_pr_status else OUTPUT
+    builders = [lambda: build_prs(args.explicit_pr_status),
+                build_discussions, build_devguide_docs, build_peps, build_steering_council]
     records = [record for builder in builders for record in builder()]
 
     ids = collections.Counter(record["evidence_id"] for record in records)
@@ -275,12 +296,12 @@ def main() -> None:
     if duplicates:
         raise SystemExit(f"중복 evidence_id {len(duplicates)}개: {duplicates[:5]}")
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with OUTPUT.open("w", encoding="utf-8") as file:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", encoding="utf-8") as file:
         for record in records:
             file.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-    print(f"총 {len(records)}개 레코드 -> {OUTPUT}")
+    print(f"총 {len(records)}개 레코드 -> {output}")
     by_source = collections.defaultdict(list)
     for record in records:
         by_source[record["source"]].append(len(record["text"]))
