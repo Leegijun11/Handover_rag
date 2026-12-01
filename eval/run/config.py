@@ -29,7 +29,7 @@ CORPORA = {
 
 
 # 구성별로 다른 레코드를 쓰는 경우 (적지 않은 구성은 split의 자료를 쓴다)
-CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1"}
+CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1", "J3": "python_j1"}
 
 
 def corpus_of(split: str) -> str:
@@ -69,6 +69,7 @@ CITE_SYSTEM = (
 CITE_USER = "[질문]\n{question}\n\n[답변]\n{answer}\n\n[자료]\n{sources}"
 SENTINEL = "NOT_FOUND_IN_DOCUMENT"
 # J2: 상위 자료만으로 답이 모자라면 검색어를 만들어 한 번 더 검색한다 (experiments.md)
+NEIGHBOR_WINDOW = 2  # J3: 상위 레코드의 앞뒤에서 함께 읽는 수
 SECOND_KEEP_FIRST = 10  # 첫 검색의 재정렬 상위에서 남기는 수. 나머지 자리는 두 번째 검색 결과로 채운다
 SECOND_SYSTEM = (
     "질문과, 지금까지 찾은 번호가 붙은 자료가 주어진다. 이 자료만으로 질문이 묻는 것을 모두 답할 수 있으면 "
@@ -111,6 +112,11 @@ JUDGE_SYSTEM = (
     "If reference items are listed, the answer must identify all of them and must not add wrong ones.\n"
     "An answer that is vague about an asked item, or only restates the question, is incorrect."
 )
+
+
+def load_groups() -> list[list[str]]:
+    """같은 대화·문서에 속한 레코드 ID 묶음 (collect/build_groups.py가 만든다)."""
+    return json.loads(RECORDS_PATH.with_name("groups.json").read_text(encoding="utf-8"))
 
 
 def load_records() -> dict[str, dict]:

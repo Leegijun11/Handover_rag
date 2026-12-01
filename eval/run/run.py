@@ -12,6 +12,7 @@
   J1: H3와 같은 과정(재정렬 → 답변 → 인용 선택)을 J1 레코드로 실행 (PROTOCOL_v2.md)
   J2: J1 결과에서 시작해, 자료가 모자라면 검색어를 만들어 한 번 더 검색 (J1 실행 결과가 있어야 함)
   J2b: J2에서 "모자란가"의 판단만 항목별 확인으로 바꿈
+  J3: J1의 상위 3개와 같은 대화·문서의 앞뒤 레코드를 함께 읽고 인용 (J1 실행 결과가 있어야 함)
 
 실행: python run.py --split dev --configs B0 C1 C2 --runs 3
 """
@@ -22,9 +23,9 @@ import config
 import index
 import llm
 
-CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1", "J2", "J2b")
+CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1", "J2", "J2b", "J3")
 RETRIEVAL_CONFIGS = ("B0", "H1", "H2", "J1")  # 검색이 필요한 구성
-BUILDS_ON = {"H3": "H2", "J2": "J1", "J2b": "J1"}  # 앞선 구성의 같은 회차 결과에서 시작하는 구성
+BUILDS_ON = {"H3": "H2", "J2": "J1", "J2b": "J1", "J3": "J1"}  # 앞선 구성의 같은 회차 결과에서 시작하는 구성
 
 
 def refused(text: str) -> bool:
@@ -84,12 +85,12 @@ def run_b0(question: str, retrieved: list[str], records: dict) -> dict:
     return {"answered": answered, "answer": text, "cited": top[:1] if answered else [], "retrieved": retrieved}
 
 
-def cite(question: str, base: dict, records: dict) -> dict:
-    """base(H2 결과)의 답은 그대로 두고 인용만 다시 고른다."""
+def cite(question: str, base: dict, records: dict, sources: list[str] | None = None) -> dict:
+    """base(H2 결과)의 답은 그대로 두고 인용만 다시 고른다. sources를 주면 상위 3개 대신 그 안에서 고른다."""
     result = {key: base[key] for key in ("answered", "answer", "retrieved")}
     if not base["answered"]:
         return {**result, "cited": []}
-    top = base["retrieved"][: config.BASELINE_TOP_K]
+    top = sources or base["retrieved"][: config.BASELINE_TOP_K]
     listing = "\n\n".join(f"### 자료 {n}\n{records[i]['text']}" for n, i in enumerate(top, 1))
     used = llm.select_sources(config.CITE_USER.format(question=question, answer=base["answer"], sources=listing))
     return {**result, "cited": [top[n - 1] for n in sorted(set(used)) if 1 <= n <= len(top)]}
@@ -129,6 +130,27 @@ def second_search(q: dict, base: dict, records: dict, matrix, ids: list[str], pl
     return {**cite(question, answered, records), "scores": scores, "second_query": query, **note}
 
 
+def neighbor_index(groups: list[list[str]]) -> dict[str, tuple[list[str], int]]:
+    return {i: (group, position) for group in groups for position, i in enumerate(group)}
+
+
+def with_neighbors(top: list[str], places: dict, window: int) -> list[str]:
+    """상위 레코드 순서대로, 각각의 앞뒤 window개를 묶음 안의 순서로 붙인다 (중복 제외)."""
+    result: list[str] = []
+    for i in top:
+        group, position = places[i]
+        result += [j for j in group[max(0, position - window) : position + window + 1] if j not in result]
+    return result
+
+
+def read_neighbors(question: str, base: dict, records: dict, places: dict) -> dict:
+    """base(J1 결과)의 상위 3개와 그 앞뒤 레코드를 읽고 다시 답한 뒤, 그 안에서 인용을 고른다."""
+    context = with_neighbors(base["retrieved"][: config.BASELINE_TOP_K], places, config.NEIGHBOR_WINDOW)
+    text = ask_with_context(question, context, records)
+    answered = {"answered": not refused(text), "answer": text, "retrieved": base["retrieved"]}
+    return {**cite(question, answered, records, context), "context": context}
+
+
 def run_c1(question: str) -> dict:
     text = llm.answer(config.CLOSED_BOOK_SYSTEM, question)
     return {"answered": not refused(text), "answer": text, "cited": []}
@@ -157,6 +179,7 @@ def main() -> None:
     questions = config.load_questions(args.split)
     retrieved = retrieve(args.configs, questions, records)
     matrix, ids = index.load_index() if set(args.configs) & set(PLANNERS) else (None, [])
+    places = neighbor_index(config.load_groups()) if "J3" in args.configs else {}
 
     for name in args.configs:
         for run_number in range(1, args.runs + 1):
@@ -176,6 +199,8 @@ def main() -> None:
             for q in todo:
                 if name == "H3":
                     result = cite(q["question"], base[q["id"]], records)
+                elif name == "J3":
+                    result = read_neighbors(q["question"], base[q["id"]], records, places)
                 elif name in PLANNERS:
                     result = second_search(q, base[q["id"]], records, matrix, ids, PLANNERS[name])
                 elif name == "J1":
