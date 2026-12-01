@@ -4,8 +4,9 @@
 - results/judge_check_log.json에 이미 확인한 답은 뺀다.
 - 한 번도 확인하지 않은 질문을 질문당 답 하나씩 뽑는다. 남은 새 질문이 없으면 안 본 답에서 뽑는다.
 
-실행: python make_judge_check.py [--sample 20]
-      -> eval/data/review/judge_check_round<N>.md
+실행: python make_judge_check.py [--sample 20] [--split final --configs B0 H3] [--exclude q102]
+      -> eval/data/review/judge_check_round<N>.md      (직접 판정하는 시트)
+         eval/data/review/judge_check_round<N>_llm.md  (LLM 판정. 직접 판정한 뒤에 연다)
 """
 import argparse
 import hashlib
@@ -37,12 +38,38 @@ def pick(rows: list[dict], checked: list[dict], sample: int) -> list[dict]:
     return [rng.choice(by_question[i]) for i in ids]
 
 
+def rows_of_split(split: str, configs: list[str], cache: score.JudgeCache) -> list[dict]:
+    """해당 split의 실행 기록에서 실제로 나온 답의 채점 결과만 고른다 (같은 답은 한 번)."""
+    config.select_corpus(config.corpus_of(split))
+    records = config.load_records()
+    questions = {q["id"]: q for q in config.load_questions(split)}
+    picked: dict[str, dict] = {}
+    for name in configs:
+        for path in sorted((config.RUNS_DIR / split).glob(f"{name}_run*.jsonl")):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                result = json.loads(line)
+                question = questions[result["id"]]
+                if not (question["answerable"] and result["answered"]):
+                    continue
+                key = score.judge_key(score.judge_prompt(question, result["answer"], records))
+                if key in cache.items:
+                    picked[key] = cache.items[key]
+    return list(picked.values())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sample", type=int, default=20)
+    parser.add_argument("--split", choices=list(config.QUESTION_FILES), help="이 split의 답만 뽑는다")
+    parser.add_argument("--configs", nargs="+", default=["B0", "H3"], help="--split과 함께 쓴다")
+    parser.add_argument("--exclude", nargs="*", default=[], help="뺄 질문 ID (문제 오류 등)")
     args = parser.parse_args()
     cache = score.JudgeCache()
-    rows = [row for key, row in cache.items.items() if key == score.judge_key(row["prompt"])]
+    if args.split:
+        rows = rows_of_split(args.split, args.configs, cache)
+    else:
+        rows = [row for key, row in cache.items.items() if key == score.judge_key(row["prompt"])]
+    rows = [row for row in rows if row["id"] not in args.exclude]
     if not rows:
         raise SystemExit("지금 지시문으로 채점한 결과가 없습니다. 먼저 score.py를 실행하세요.")
     rounds = json.loads(LOG_PATH.read_text(encoding="utf-8"))["rounds"] if LOG_PATH.exists() else []
@@ -52,15 +79,17 @@ def main() -> None:
     output = REVIEW_DIR / f"judge_check_round{len(rounds) + 1}.md"
     lines = ["# 채점 확인 시트", "",
              "각 항목에서 챗봇 답변이 **질문이 묻는 것을 맞게 답했는지** 참고 답안과 비교해 **먼저 직접 판정**한 뒤, "
-             "맨 아래 LLM 판정과 비교하세요.",
-             "묻지 않은 세부 사항은 빠져도 됩니다. 묻는 항목이 빠지거나 틀리면, 또는 틀린 내용을 덧붙였으면 '틀림'입니다.", ""]
+             "LLM 판정 파일은 모든 항목을 판정한 뒤에 여세요.",
+             "묻지 않은 세부 사항은 빠져도 됩니다. 묻는 항목이 빠지거나 틀리면, 또는 틀린 내용을 덧붙였으면 '틀림'입니다.",
+             "정말 판단하기 어려우면 '애매'에 표시하세요. 애매는 일치율에서 빼고 개수를 따로 적습니다.", ""]
     for number, row in enumerate(picked, 1):
         lines += ["---", "", f"## {number}. {row['id']}", "", "```text", row["prompt"], "```", "",
-                  "**내 판정**: [ ] 맞음  [ ] 틀림", ""]
-    lines += ["---", "", "## LLM 판정 (직접 판정한 뒤에 보세요)", "", "| 번호 | 질문 | LLM 판정 |", "|---|---|---|"]
-    lines += [f"| {n} | {r['id']} | {'맞음' if r['correct'] else '틀림'} |" for n, r in enumerate(picked, 1)]
+                  "**내 판정**: [ ] 맞음  [ ] 틀림  [ ] 애매", ""]
+    verdicts = ["# LLM 판정 (직접 판정한 뒤에 보세요)", "", "| 번호 | 질문 | LLM 판정 |", "|---|---|---|"]
+    verdicts += [f"| {n} | {r['id']} | {'맞음' if r['correct'] else '틀림'} |" for n, r in enumerate(picked, 1)]
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    output.with_name(f"{output.stem}_llm.md").write_text("\n".join(verdicts) + "\n", encoding="utf-8")
     print(f"{len(picked)}개 -> {output}")
 
 
