@@ -29,7 +29,7 @@ CORPORA = {
 
 
 # 구성별로 다른 레코드를 쓰는 경우 (적지 않은 구성은 split의 자료를 쓴다)
-CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1", "J3": "python_j1", "K1": "python_j1"}
+CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1", "J3": "python_j1", "K1": "python_j1", "K2": "python_j1"}
 
 
 def corpus_of(split: str) -> str:
@@ -53,7 +53,7 @@ ANSWER_PARAMS = {
     K1_ANSWER_MODEL: {"reasoning_effort": "low", "max_completion_tokens": 3000},
 }
 # 답변 모델이 다른 구성 (적지 않은 구성은 ANSWER_MODEL)
-CONFIG_ANSWER_MODEL = {"K1": K1_ANSWER_MODEL}
+CONFIG_ANSWER_MODEL = {"K1": K1_ANSWER_MODEL, "K2": K1_ANSWER_MODEL}
 
 BASELINE_TOP_K = 3
 DIAGNOSTIC_TOP_K = 50
@@ -102,6 +102,13 @@ ANSWER_SYSTEM = (
     f'다른 말 없이 정확히 "{SENTINEL}" 라고만 답하라. 추측하거나 지어내지 마라.'
 )
 ANSWER_USER = "[사내 자료 발췌]\n{context}\n\n[질문]\n{question}"
+# K2: 거절 문장은 그대로 두고 답하는 방식 세 줄을 더한다 (experiments.md)
+ANSWER_SYSTEM_K2 = ANSWER_SYSTEM + (
+    "\n답할 때는 질문이 묻는 항목을 먼저 파악해 각 항목에 빠짐없이 답하라. 이유나 대상이 여러 개면 자료에 있는 것을 "
+    "모두 적어라.\n질문이 묻지 않은 내용은 덧붙이지 마라.\n자료에 적힌 사실을 바꿔 해석하지 마라."
+)
+# 답변 지시문이 다른 구성 (적지 않은 구성은 ANSWER_SYSTEM)
+CONFIG_ANSWER_SYSTEM = {"K2": ANSWER_SYSTEM_K2}
 
 # C1: 자료 없이 모델의 지식만으로 답하는 대조군
 CLOSED_BOOK_SYSTEM = (

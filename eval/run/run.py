@@ -14,6 +14,7 @@
   J2b: J2에서 "모자란가"의 판단만 항목별 확인으로 바꿈
   J3: J1의 상위 3개와 같은 대화·문서의 앞뒤 레코드를 함께 읽고 인용 (J1 실행 결과가 있어야 함)
   K1: J3과 같고 답변 모델만 다름 (J1 실행 결과가 있어야 함)
+  K2: K1과 같고 답변 지시문만 다름 (J1 실행 결과가 있어야 함)
 
 실행: python run.py --split dev --configs B0 C1 C2 --runs 3
 """
@@ -24,19 +25,20 @@ import config
 import index
 import llm
 
-CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1", "J2", "J2b", "J3", "K1")
+CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1", "J2", "J2b", "J3", "K1", "K2")
 RETRIEVAL_CONFIGS = ("B0", "H1", "H2", "J1")  # 검색이 필요한 구성
-BUILDS_ON = {"H3": "H2", "J2": "J1", "J2b": "J1", "J3": "J1", "K1": "J1"}
-NEIGHBOR_CONFIGS = ("J3", "K1")  # 앞뒤 레코드를 함께 읽는 구성  # 앞선 구성의 같은 회차 결과에서 시작하는 구성
+BUILDS_ON = {"H3": "H2", "J2": "J1", "J2b": "J1", "J3": "J1", "K1": "J1", "K2": "J1"}
+NEIGHBOR_CONFIGS = ("J3", "K1", "K2")  # 앞뒤 레코드를 함께 읽는 구성  # 앞선 구성의 같은 회차 결과에서 시작하는 구성
 
 
 def refused(text: str) -> bool:
     return config.SENTINEL in text
 
 
-def ask_with_context(question: str, evidence_ids: list[str], records: dict, model: str = config.ANSWER_MODEL) -> str:
+def ask_with_context(question: str, evidence_ids: list[str], records: dict, model: str = config.ANSWER_MODEL,
+                     system: str = config.ANSWER_SYSTEM) -> str:
     context = "\n\n".join(records[i]["text"] for i in evidence_ids)
-    return llm.answer(config.ANSWER_SYSTEM, config.ANSWER_USER.format(context=context, question=question), model)
+    return llm.answer(system, config.ANSWER_USER.format(context=context, question=question), model)
 
 
 def retrieve(names: list[str], questions: list[dict], records: dict) -> dict[str, dict[str, list[str]]]:
@@ -146,10 +148,10 @@ def with_neighbors(top: list[str], places: dict, window: int) -> list[str]:
 
 
 def read_neighbors(question: str, base: dict, records: dict, places: dict,
-                   model: str = config.ANSWER_MODEL) -> dict:
+                   model: str = config.ANSWER_MODEL, system: str = config.ANSWER_SYSTEM) -> dict:
     """base(J1 결과)의 상위 3개와 그 앞뒤 레코드를 읽고 다시 답한 뒤, 그 안에서 인용을 고른다."""
     context = with_neighbors(base["retrieved"][: config.BASELINE_TOP_K], places, config.NEIGHBOR_WINDOW)
-    text = ask_with_context(question, context, records, model)
+    text = ask_with_context(question, context, records, model, system)
     answered = {"answered": not refused(text), "answer": text, "retrieved": base["retrieved"]}
     return {**cite(question, answered, records, context), "context": context}
 
@@ -204,7 +206,8 @@ def main() -> None:
                     result = cite(q["question"], base[q["id"]], records)
                 elif name in NEIGHBOR_CONFIGS:
                     model = config.CONFIG_ANSWER_MODEL.get(name, config.ANSWER_MODEL)
-                    result = read_neighbors(q["question"], base[q["id"]], records, places, model)
+                    system = config.CONFIG_ANSWER_SYSTEM.get(name, config.ANSWER_SYSTEM)
+                    result = read_neighbors(q["question"], base[q["id"]], records, places, model, system)
                 elif name in PLANNERS:
                     result = second_search(q, base[q["id"]], records, matrix, ids, PLANNERS[name])
                 elif name == "J1":
