@@ -15,9 +15,11 @@ QUESTION_FILES = {
     "company": EVAL_DIR / "data" / "external" / "enterpriserag" / "questions.jsonl",
     "dev2": EVAL_DIR / "questions" / "questions.jsonl",  # 2차 연습 문제: 1차의 dev + final
     "test2": EVAL_DIR / "questions" / "test2.jsonl",
+    "real15": EVAL_DIR / "questions" / "unseen.jsonl",  # 실제 질문 15개: unseen.jsonl 12개 + unseen2.jsonl 3개
 }
+UNSEEN2_PATH = EVAL_DIR / "questions" / "unseen2.jsonl"
 CORRECTIONS_PATH = EVAL_DIR / "questions" / "corrections_v2.json"  # dev2에만 적용 (PROTOCOL_v2.md 3장)
-PROTECTED_SPLITS = {"final", "unseen", "company", "test2"}  # --allow-final 없이는 실행하지 않는다
+PROTECTED_SPLITS = {"final", "unseen", "company", "test2", "real15"}  # --allow-final 없이는 실행하지 않는다
 
 # 자료 묶음(corpus): split "company"만 다른 회사 자료를 쓴다
 CORPORA = {
@@ -29,7 +31,7 @@ CORPORA = {
 
 
 # 구성별로 다른 레코드를 쓰는 경우 (적지 않은 구성은 split의 자료를 쓴다)
-CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1", "J3": "python_j1", "K1": "python_j1", "K2": "python_j1"}
+CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1", "J3": "python_j1", "K1": "python_j1", "K2": "python_j1", "K3": "python_j1"}
 
 
 def corpus_of(split: str) -> str:
@@ -53,7 +55,7 @@ ANSWER_PARAMS = {
     K1_ANSWER_MODEL: {"reasoning_effort": "low", "max_completion_tokens": 3000},
 }
 # 답변 모델이 다른 구성 (적지 않은 구성은 ANSWER_MODEL)
-CONFIG_ANSWER_MODEL = {"K1": K1_ANSWER_MODEL, "K2": K1_ANSWER_MODEL}
+CONFIG_ANSWER_MODEL = {"K1": K1_ANSWER_MODEL, "K2": K1_ANSWER_MODEL, "K3": K1_ANSWER_MODEL}
 
 BASELINE_TOP_K = 3
 DIAGNOSTIC_TOP_K = 50
@@ -146,6 +148,8 @@ def load_questions(split: str) -> list[dict]:
     rows = [json.loads(line) for line in QUESTION_FILES[split].read_text(encoding="utf-8").splitlines()]
     if split in ("dev", "final"):
         rows = [row for row in rows if row["split"] == split]
+    if split == "real15":
+        rows += [json.loads(line) for line in UNSEEN2_PATH.read_text(encoding="utf-8").splitlines()]
     if split == "dev2":
         fixes = json.loads(CORRECTIONS_PATH.read_text(encoding="utf-8"))
         rows = [{**row, **fixes.get(row["id"], {}).get("changes", {})} for row in rows]

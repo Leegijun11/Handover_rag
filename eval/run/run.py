@@ -15,6 +15,7 @@
   J3: J1의 상위 3개와 같은 대화·문서의 앞뒤 레코드를 함께 읽고 인용 (J1 실행 결과가 있어야 함)
   K1: J3과 같고 답변 모델만 다름 (J1 실행 결과가 있어야 함)
   K2: K1과 같고 답변 지시문만 다름 (J1 실행 결과가 있어야 함)
+  K3: K1 결과에서 시작해, 읽은 자료에 빠진 것이 있으면 검색어를 단어 검색해 다시 답함 (K1 실행 결과가 있어야 함)
 
 실행: python run.py --split dev --configs B0 C1 C2 --runs 3
 """
@@ -25,9 +26,9 @@ import config
 import index
 import llm
 
-CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1", "J2", "J2b", "J3", "K1", "K2")
+CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1", "J2", "J2b", "J3", "K1", "K2", "K3")
 RETRIEVAL_CONFIGS = ("B0", "H1", "H2", "J1")  # 검색이 필요한 구성
-BUILDS_ON = {"H3": "H2", "J2": "J1", "J2b": "J1", "J3": "J1", "K1": "J1", "K2": "J1"}
+BUILDS_ON = {"H3": "H2", "J2": "J1", "J2b": "J1", "J3": "J1", "K1": "J1", "K2": "J1", "K3": "K1"}
 NEIGHBOR_CONFIGS = ("J3", "K1", "K2")  # 앞뒤 레코드를 함께 읽는 구성  # 앞선 구성의 같은 회차 결과에서 시작하는 구성
 
 
@@ -156,6 +157,23 @@ def read_neighbors(question: str, base: dict, records: dict, places: dict,
     return {**cite(question, answered, records, context), "context": context}
 
 
+def keyword_second_search(q: dict, base: dict, records: dict, places: dict, lexical, model: str) -> dict:
+    """base(K1 결과)가 읽은 자료에 빠진 것이 있으면, 검색어를 단어 검색해 후보에 넣고 다시 답한다."""
+    question = q["question"]
+    listing = "\n\n".join(f"### 자료 {n}\n{records[i]['text']}" for n, i in enumerate(base["context"], 1))
+    query, note = plan_by_items(config.SECOND_USER.format(question=question, sources=listing))
+    if not query:
+        return {**base, "second_query": None, **note}
+    exclude = f"disc-{q['exclude_topic']}-" if "exclude_topic" in q else None
+    found = lexical.search(query, config.RERANK_CANDIDATES, exclude)
+    kept = base["retrieved"][: config.SECOND_KEEP_FIRST]
+    added = [i for i in found if i not in kept][: config.RERANK_CANDIDATES - len(kept)]
+    ordered, scores = rerank(question, kept + added, records)
+    retrieved = (ordered + [i for i in base["retrieved"] if i not in ordered])[: config.DIAGNOSTIC_TOP_K]
+    result = read_neighbors(question, {"retrieved": retrieved}, records, places, model)
+    return {**result, "scores": scores, "second_query": query, **note}
+
+
 def run_c1(question: str) -> dict:
     text = llm.answer(config.CLOSED_BOOK_SYSTEM, question)
     return {"answered": not refused(text), "answer": text, "cited": []}
@@ -184,7 +202,12 @@ def main() -> None:
     questions = config.load_questions(args.split)
     retrieved = retrieve(args.configs, questions, records)
     matrix, ids = index.load_index() if set(args.configs) & set(PLANNERS) else (None, [])
-    places = neighbor_index(config.load_groups()) if set(args.configs) & set(NEIGHBOR_CONFIGS) else {}
+    places = neighbor_index(config.load_groups()) if set(args.configs) & {*NEIGHBOR_CONFIGS, "K3"} else {}
+    keyword_index = None
+    if "K3" in args.configs:
+        from lexical import Lexical
+
+        keyword_index = Lexical(records)
 
     for name in args.configs:
         for run_number in range(1, args.runs + 1):
@@ -204,6 +227,9 @@ def main() -> None:
             for q in todo:
                 if name == "H3":
                     result = cite(q["question"], base[q["id"]], records)
+                elif name == "K3":
+                    result = keyword_second_search(q, base[q["id"]], records, places, keyword_index,
+                                                   config.CONFIG_ANSWER_MODEL[name])
                 elif name in NEIGHBOR_CONFIGS:
                     model = config.CONFIG_ANSWER_MODEL.get(name, config.ANSWER_MODEL)
                     system = config.CONFIG_ANSWER_SYSTEM.get(name, config.ANSWER_SYSTEM)

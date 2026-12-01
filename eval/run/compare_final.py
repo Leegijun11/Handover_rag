@@ -70,6 +70,17 @@ def main() -> None:
         print(f"  [{'통과' if passed else '미달'}] {name}")
     print("  => 개선 확인" if all(checks.values()) else "  => 개선을 확인하지 못함")
 
+    # 보조 판정 (PROTOCOL_v2.md 6장): 정확도 차이의 95% 구간이 0을 포함하지 않고 평균이 0.05 이상이며 채점 일치율 90% 이상
+    if b["accuracy"] and n["accuracy"]:
+        from compare_v2 import per_question_accuracy
+
+        acc_before, acc_after = per_question_accuracy(base), per_question_accuracy(new)
+        acc_differences = [acc_after[i] - acc_before[i] for i in sorted(acc_before)]
+        acc_mean = sum(acc_differences) / len(acc_differences)
+        acc_low, acc_high = bootstrap_interval(acc_differences)
+        print(f"  [보조] 정확도 차이 평균 {acc_mean:+.3f}, 95% 구간 [{acc_low:+.3f}, {acc_high:+.3f}] "
+              f"(구간이 0을 포함하지 않음: {acc_low > 0}, 평균 0.05 이상: {acc_mean >= 0.05}, 채점 일치율 90% 이상은 사람 확인 필요)")
+
 
 if __name__ == "__main__":
     main()
