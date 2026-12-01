@@ -594,6 +594,44 @@
      "first_human": "ambiguous"
     }
    ]
+  },
+  {
+   "round": 5,
+   "date": "2026-12-01",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v2",
+   "rater": "project owner (single rater)",
+   "agreement": "2/3",
+   "ambiguous": 0,
+   "note": "shown in chat with full chatbot answers and AI translations. The assistant's reply format example may have anchored the first reply; the rater was asked to judge all three again.",
+   "items": [
+    {
+     "no": 1,
+     "id": "q015",
+     "answer_sha256": "2cd5437e7c160bd6",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 2,
+     "id": "q019",
+     "answer_sha256": "d81d7949780858c1",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 3,
+     "id": "q033",
+     "answer_sha256": "ffc54cf64add600b",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "first_human": false,
+     "note": "first reply repeated the example wording given by the assistant ('1 correct, 2 correct, 3 wrong'); changed to correct when asked to judge again"
+    }
+   ]
   }
  ]
 }

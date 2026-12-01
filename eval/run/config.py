@@ -13,8 +13,11 @@ QUESTION_FILES = {
     "final": EVAL_DIR / "questions" / "questions.jsonl",
     "unseen": EVAL_DIR / "questions" / "unseen.jsonl",
     "company": EVAL_DIR / "data" / "external" / "enterpriserag" / "questions.jsonl",
+    "dev2": EVAL_DIR / "questions" / "questions.jsonl",  # 2차 연습 문제: 1차의 dev + final
+    "test2": EVAL_DIR / "questions" / "test2.jsonl",
 }
-PROTECTED_SPLITS = {"final", "unseen", "company"}  # --allow-final 없이는 실행하지 않는다
+CORRECTIONS_PATH = EVAL_DIR / "questions" / "corrections_v2.json"  # dev2에만 적용 (PROTOCOL_v2.md 3장)
+PROTECTED_SPLITS = {"final", "unseen", "company", "test2"}  # --allow-final 없이는 실행하지 않는다
 
 # 자료 묶음(corpus): split "company"만 다른 회사 자료를 쓴다
 CORPORA = {
@@ -100,4 +103,7 @@ def load_questions(split: str) -> list[dict]:
     rows = [json.loads(line) for line in QUESTION_FILES[split].read_text(encoding="utf-8").splitlines()]
     if split in ("dev", "final"):
         rows = [row for row in rows if row["split"] == split]
+    if split == "dev2":
+        fixes = json.loads(CORRECTIONS_PATH.read_text(encoding="utf-8"))
+        rows = [{**row, **fixes.get(row["id"], {}).get("changes", {})} for row in rows]
     return rows
