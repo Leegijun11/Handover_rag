@@ -31,7 +31,7 @@ CORPORA = {
 
 
 # 구성별로 다른 레코드를 쓰는 경우 (적지 않은 구성은 split의 자료를 쓴다)
-CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1", "J3": "python_j1", "K1": "python_j1", "K2": "python_j1", "K3": "python_j1"}
+CONFIG_CORPUS = {"J1": "python_j1", "J2": "python_j1", "J2b": "python_j1", "J3": "python_j1", "K1": "python_j1", "K2": "python_j1", "K3": "python_j1", "K4": "python_j1"}
 
 
 def corpus_of(split: str) -> str:
@@ -55,7 +55,7 @@ ANSWER_PARAMS = {
     K1_ANSWER_MODEL: {"reasoning_effort": "low", "max_completion_tokens": 3000},
 }
 # 답변 모델이 다른 구성 (적지 않은 구성은 ANSWER_MODEL)
-CONFIG_ANSWER_MODEL = {"K1": K1_ANSWER_MODEL, "K2": K1_ANSWER_MODEL, "K3": K1_ANSWER_MODEL}
+CONFIG_ANSWER_MODEL = {"K1": K1_ANSWER_MODEL, "K2": K1_ANSWER_MODEL, "K3": K1_ANSWER_MODEL, "K4": K1_ANSWER_MODEL}
 
 BASELINE_TOP_K = 3
 DIAGNOSTIC_TOP_K = 50
@@ -95,6 +95,20 @@ SECOND_ITEMS_SYSTEM = (
     "항목이다. 항목의 내용이 자료에 직접 적혀 있을 때만 found=true로 하고, 짐작하거나 네가 아는 지식으로 "
     "채우지 마라. found=false인 항목이 있으면 그 내용이 들어 있을 자료를 찾는 검색어를 query에 써라. 검색어는 "
     "자료에 쓰인 언어로 쓰고, 자료에서 알게 된 이름, 번호, 제목을 넣어라. 모든 항목이 true면 query는 빈 문자열이다."
+)
+
+# K4: K3의 확인 지시문만 바꾼다 (experiments.md)
+SECOND_ITEMS_SYSTEM_K4 = (
+    "질문과, 지금까지 찾은 번호가 붙은 자료가 주어진다. 답하는 데 빠진 자료가 있는지 확인하라.\n"
+    "1. 항목은 두 가지뿐이다: 질문이 알려 달라는 것, 그리고 질문이 대상을 특정하려고 적은 조건. 질문에 적히지 "
+    "않은 항목은 만들지 마라.\n"
+    "2. 조건 항목은 그 조건이 말하는 사건이나 말이 자료에 직접 적혀 있을 때만 found=true다. 같은 대상을 다룬 다른 "
+    "문서가 있다는 것만으로는 안 된다.\n"
+    "3. 질문이 해당하는 것을 여러 개 모두 묻는데 자료에 있는 것이 전부인지 알 수 없으면 found=false다.\n"
+    "4. 짐작하거나 네가 아는 지식으로 채우지 마라.\n"
+    "found=false인 항목이 있으면 query에 검색어를 써라. 검색어는 낱말이 그대로 일치해야 찾는 검색에 쓰인다. 질문 "
+    "문장을 옮겨 쓰지 말고, 빠진 자료에 실제로 적혀 있을 낱말(자료에서 알게 된 이름, 번호, 제목, 날짜)을 자료의 "
+    "언어로 써라. 모든 항목이 true면 query는 빈 문자열이다."
 )
 
 # B0/C2: backend/routers/chat.py의 프롬프트에서 "인수인계서 발췌"만 "사내 자료 발췌"로 바꾼 것

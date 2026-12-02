@@ -125,7 +125,7 @@ def plan_search(user: str) -> dict:
     return json.loads(content)
 
 
-def check_items(user: str) -> dict:
+def check_items(user: str, system: str = config.SECOND_ITEMS_SYSTEM) -> dict:
     """{"items": [{"item": str, "found": bool}], "query": str}"""
     item = {
         "type": "object",
@@ -144,7 +144,7 @@ def check_items(user: str) -> dict:
         temperature=config.ANSWER_TEMPERATURE,
         max_completion_tokens=1000,
         response_format={"type": "json_schema", "json_schema": {"name": "check", "strict": True, "schema": schema}},
-        messages=[{"role": "system", "content": config.SECOND_ITEMS_SYSTEM}, {"role": "user", "content": user}],
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
     )
     _log_usage("plan", config.ANSWER_MODEL, response.usage)
     content = response.choices[0].message.content

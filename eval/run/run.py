@@ -26,9 +26,9 @@ import config
 import index
 import llm
 
-CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1", "J2", "J2b", "J3", "K1", "K2", "K3")
+CONFIGS = ("B0", "C1", "C2", "H1", "H2", "H3", "J1", "J2", "J2b", "J3", "K1", "K2", "K3", "K4")
 RETRIEVAL_CONFIGS = ("B0", "H1", "H2", "J1")  # 검색이 필요한 구성
-BUILDS_ON = {"H3": "H2", "J2": "J1", "J2b": "J1", "J3": "J1", "K1": "J1", "K2": "J1", "K3": "K1"}
+BUILDS_ON = {"H3": "H2", "J2": "J1", "J2b": "J1", "J3": "J1", "K1": "J1", "K2": "J1", "K3": "K1", "K4": "K1"}
 NEIGHBOR_CONFIGS = ("J3", "K1", "K2")  # 앞뒤 레코드를 함께 읽는 구성  # 앞선 구성의 같은 회차 결과에서 시작하는 구성
 
 
@@ -107,9 +107,9 @@ def plan_once(user: str) -> tuple[str, dict]:
     return plan["query"].strip() if plan["need_more"] else "", {}
 
 
-def plan_by_items(user: str) -> tuple[str, dict]:
+def plan_by_items(user: str, system: str = config.SECOND_ITEMS_SYSTEM) -> tuple[str, dict]:
     """J2b: 항목별 확인 결과에 없는 것이 있을 때만 검색어를 쓴다."""
-    plan = llm.check_items(user)
+    plan = llm.check_items(user, system)
     missing = any(not item["found"] for item in plan["items"])
     return plan["query"].strip() if missing else "", {"items": plan["items"]}
 
@@ -157,11 +157,12 @@ def read_neighbors(question: str, base: dict, records: dict, places: dict,
     return {**cite(question, answered, records, context), "context": context}
 
 
-def keyword_second_search(q: dict, base: dict, records: dict, places: dict, lexical, model: str) -> dict:
+def keyword_second_search(q: dict, base: dict, records: dict, places: dict, lexical, model: str,
+                          check_system: str = config.SECOND_ITEMS_SYSTEM) -> dict:
     """base(K1 결과)가 읽은 자료에 빠진 것이 있으면, 검색어를 단어 검색해 후보에 넣고 다시 답한다."""
     question = q["question"]
     listing = "\n\n".join(f"### 자료 {n}\n{records[i]['text']}" for n, i in enumerate(base["context"], 1))
-    query, note = plan_by_items(config.SECOND_USER.format(question=question, sources=listing))
+    query, note = plan_by_items(config.SECOND_USER.format(question=question, sources=listing), check_system)
     if not query:
         return {**base, "second_query": None, **note}
     exclude = f"disc-{q['exclude_topic']}-" if "exclude_topic" in q else None
@@ -202,9 +203,9 @@ def main() -> None:
     questions = config.load_questions(args.split)
     retrieved = retrieve(args.configs, questions, records)
     matrix, ids = index.load_index() if set(args.configs) & set(PLANNERS) else (None, [])
-    places = neighbor_index(config.load_groups()) if set(args.configs) & {*NEIGHBOR_CONFIGS, "K3"} else {}
+    places = neighbor_index(config.load_groups()) if set(args.configs) & {*NEIGHBOR_CONFIGS, "K3", "K4"} else {}
     keyword_index = None
-    if "K3" in args.configs:
+    if set(args.configs) & {"K3", "K4"}:
         from lexical import Lexical
 
         keyword_index = Lexical(records)
@@ -227,9 +228,10 @@ def main() -> None:
             for q in todo:
                 if name == "H3":
                     result = cite(q["question"], base[q["id"]], records)
-                elif name == "K3":
+                elif name in ("K3", "K4"):
+                    check_system = config.SECOND_ITEMS_SYSTEM_K4 if name == "K4" else config.SECOND_ITEMS_SYSTEM
                     result = keyword_second_search(q, base[q["id"]], records, places, keyword_index,
-                                                   config.CONFIG_ANSWER_MODEL[name])
+                                                   config.CONFIG_ANSWER_MODEL[name], check_system)
                 elif name in NEIGHBOR_CONFIGS:
                     model = config.CONFIG_ANSWER_MODEL.get(name, config.ANSWER_MODEL)
                     system = config.CONFIG_ANSWER_SYSTEM.get(name, config.ANSWER_SYSTEM)
