@@ -849,6 +849,239 @@
      "blind": true
     }
    ]
+  },
+  {
+   "round": 7,
+   "date": "2026-12-03",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v2",
+   "answer_config": "random test2 answers from H3 and K3",
+   "rater": "project owner (single rater)",
+   "agreement": "16/19",
+   "ambiguous": 1,
+   "note": "PROTOCOL_v2 chapter 6 test2 check. Below 90%. First marks are final (recorded before the LLM verdicts were shown). The configuration of each answer was hidden. The rater read AI translations.",
+   "items": [
+    {
+     "no": 1,
+     "id": "t021",
+     "answer_sha256": "028b3520f357a47c",
+     "human": true,
+     "llm": false,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 2,
+     "id": "t046",
+     "answer_sha256": "913440489726202c",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 3,
+     "id": "t071",
+     "answer_sha256": "f384bb718651d6f8",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 4,
+     "id": "t072",
+     "answer_sha256": "9bf74d56b65abebe",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 5,
+     "id": "t018",
+     "answer_sha256": "67f1eea2419cc80c",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 6,
+     "id": "t034",
+     "answer_sha256": "2c0f5aacb48fdd9c",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 7,
+     "id": "t084",
+     "answer_sha256": "fb3a56a0da39502a",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 8,
+     "id": "t078",
+     "answer_sha256": "0aa08f1270aca602",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 9,
+     "id": "t060",
+     "answer_sha256": "b7b2d70f76527218",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 10,
+     "id": "t080",
+     "answer_sha256": "055b160ebc416da5",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 11,
+     "id": "t077",
+     "answer_sha256": "d628458a5c2997ad",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 12,
+     "id": "t069",
+     "answer_sha256": "c888b3b3f9e53f01",
+     "human": null,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 13,
+     "id": "t063",
+     "answer_sha256": "424b812d32578bc0",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 14,
+     "id": "t036",
+     "answer_sha256": "8f77ae98130ce5c4",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 15,
+     "id": "t002",
+     "answer_sha256": "3648d291ba982357",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 16,
+     "id": "t015",
+     "answer_sha256": "1ca4b5483fa682b6",
+     "human": true,
+     "llm": false,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 17,
+     "id": "t020",
+     "answer_sha256": "02178dcfdb8b1863",
+     "human": true,
+     "llm": false,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 18,
+     "id": "t042",
+     "answer_sha256": "8f692979169871ab",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 19,
+     "id": "t017",
+     "answer_sha256": "3f57cfd837a5bfeb",
+     "human": false,
+     "llm": false,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 20,
+     "id": "t064",
+     "answer_sha256": "451a6188ec997c49",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    }
+   ]
   }
  ]
 }
