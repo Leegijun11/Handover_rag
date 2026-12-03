@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { getCurrentUser } from "../../api/session";
+import { SOURCE_TYPES } from "../../api/sourceTypes";
 import { askChat, getChatLogs } from "../../services/router/chat";
 import { getChecklist } from "../../services/router/checklist";
 import { getChapters } from "../../services/router/document";
@@ -23,6 +24,19 @@ import Button from "../../components/common/Button";
 const MAX_QUESTION_LENGTH = 500; // guidelines 5-9 항목 2
 const RATE_LIMIT_COOLDOWN_SECONDS = 60; // 사용자별 제한이 분당 10회라 1분 쉬면 풀린다
 const MAX_SUGGESTIONS = 3;
+
+/** 응답의 sources 중 추가 자료만 파일별로 묶는다. */
+function groupMaterials(sources) {
+  const files = new Map();
+  (sources || [])
+    .filter((source) => source.type !== "handover")
+    .forEach((source) => {
+      const found = files.get(source.title) || { type: source.type, title: source.title, texts: [] };
+      found.texts.push(source.text);
+      files.set(source.title, found);
+    });
+  return [...files.values()];
+}
 
 function ChatPage() {
   const user = getCurrentUser();
@@ -176,6 +190,8 @@ function ChatPage() {
           text: data.answer,
           answered: data.answered,
           sourceChapterId: data.source_chapter_id,
+          // 인수인계서 밖의 추가 자료 근거. 같은 파일은 한 번만 보여주되 조각은 모은다.
+          materials: groupMaterials(data.sources),
         },
       ]);
       // 이미 물어본 업무는 제안 목록에서 빠지게 한다.
@@ -270,7 +286,7 @@ function ChatPage() {
             <div className="bubble">
               안녕하세요. {mentorName ? `${mentorName} 님이 ` : ""}배정한 인수인계서를 읽었습니다.
               {chapters.length > 0 ? ` 업무 ${chapters.length}개가 담겨 있습니다.` : ""}
-              <br />이 문서에 적힌 내용만 답할 수 있습니다. 궁금한 걸 물어보세요.
+              <br />인수인계서와 사수가 덧붙인 자료에 있는 내용만 답할 수 있습니다. 궁금한 걸 물어보세요.
             </div>
           </div>
 
@@ -303,6 +319,21 @@ function ChatPage() {
                       </button>
                     </>
                   )}
+                  {/* 추가 자료는 업무 본문 뷰어가 없어서, 근거 조각을 그 자리에서 펼쳐 보여준다.
+                      지난 대화를 불러온 경우에는 저장된 출처가 없어 나타나지 않는다. */}
+                  {message.answered &&
+                    message.materials?.map((material) => (
+                      <details key={material.title}>
+                        <summary>
+                          {SOURCE_TYPES[material.type]} · {material.title}
+                        </summary>
+                        {material.texts.map((text, i) => (
+                          <p className="hint" style={{ whiteSpace: "pre-wrap" }} key={i}>
+                            {text}
+                          </p>
+                        ))}
+                      </details>
+                    ))}
                 </div>
               </div>
             );

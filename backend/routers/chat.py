@@ -1,11 +1,13 @@
 """챗봇 RAG (담당: 조장) — guidelines 3-3, 3-9, 4-1, 5-9.
 
-핵심 흐름 (LangGraph 그래프):
+핵심 흐름 (LangGraph 그래프, 검색 방식은 core/retrieval.py):
   1. 조회: newcomer_id로 Assignment 조회 -> document_id 확정 (Assignment 없으면 404)
-  2. 검색: document_id 범위로 ChromaDB 검색
-  3. 판단+생성: 검색된 발췌로 실제 답변이 가능한지까지 LLM이 한 번에 판단해서 생성
-     (부족하면 answered=False + 고정 문구 — "문서 보강" 언급 절대 금지, guidelines 1-7, 4-1)
-  4. 저장: ChatLog 생성 (question_type 분류 포함)
+  2. 검색: 그 document_id의 인수인계서와 추가 협업 자료에서 벡터 검색 -> LLM 재정렬
+  3. 생성: 상위 자료와 앞뒤 레코드를 읽고, 답변이 가능한지까지 LLM이 판단해서 생성
+  4. 다시 찾기: 읽은 자료에 빠진 것이 있으면 단어 검색을 더해 다시 답변
+  5. 인용: 답을 뒷받침하는 자료만 출처로 고른다 (답이 없으면 answered=False + 고정 문구
+     — "문서 보강" 언급 절대 금지, guidelines 1-7, 4-1)
+  6. 저장: ChatLog 생성 (question_type 분류 포함)
 
 "판단"이 거리(distance) 임계값이 아니라 LLM 판단인 이유: ChromaDB 기본 거리 지표가
 코사인이 아니라 L2라 절대값 스케일을 맞추기 까다롭고, 실측해보니 정답 청크의 거리가
@@ -25,10 +27,11 @@ from langgraph.graph import END, StateGraph
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from core import retrieval
 from core.auth import CurrentUser, get_current_user, require_self
 from core.chroma_client import get_collection
 from core.database import get_db
-from core.llm import chat_complete, embed_text
+from core.llm import chat_complete
 from core.rate_limit import IP_RATE_LIMIT, USER_RATE_LIMIT, ip_limiter, user_limiter
 from models.chat import ChatLogORM
 from models.assignment import get_assignment_by_newcomer
@@ -39,7 +42,7 @@ router = APIRouter(tags=["chat"])
 NO_ANSWER_MESSAGE = "문서에 없는 내용이니 담당자에게 문의하세요."
 # LLM에게 "발췌에 답이 없다"는 걸 신호하게 하는 sentinel. 이 문자열이 그대로(다른 말
 # 없이) 나오면 answered=False로 처리 — system prompt에서 정확히 이 값만 출력하도록 지시.
-NOT_FOUND_SENTINEL = "NOT_FOUND_IN_DOCUMENT"
+NOT_FOUND_SENTINEL = retrieval.NOT_FOUND_SENTINEL
 
 
 class AskRequest(BaseModel):
@@ -59,9 +62,12 @@ class ChatState(TypedDict):
     newcomer_id: str
     question: str
     document_id: str
-    search_results: list[dict]
+    records: dict  # record_id -> retrieval.Record
+    ranked: list[str]
+    context: list[str]  # 답변에 읽힌 record_id
     answered: bool
     answer: str
+    sources: list[dict]
     matched_chapter_id: str | None
     question_type: Literal["fact", "procedure", "judgment", "advanced"]
 
@@ -85,16 +91,10 @@ def _node_search(state: ChatState) -> ChatState:
     collection = get_collection(state["document_id"])
     # 임베딩 모델은 core/llm.py의 EMBEDDING_MODEL 고정값 — 팀원 A의 저장 파이프라인도
     # 반드시 같은 모델을 써야 검색이 맞음 (core/llm.py 상단 설명, guidelines 4-2 참고).
-    query_embedding = embed_text(state["question"])
-    result = collection.query(query_embeddings=[query_embedding], n_results=3)
-
-    hits: list[dict] = []
-    docs = (result.get("documents") or [[]])[0]
-    metas = (result.get("metadatas") or [[]])[0]
-    dists = (result.get("distances") or [[]])[0]
-    for doc, meta, dist in zip(docs, metas, dists):
-        hits.append({"text": doc, "chapter_id": (meta or {}).get("chapter_id"), "distance": dist})
-    state["search_results"] = hits
+    records = retrieval.load_records(collection)
+    candidates = retrieval.vector_candidates(state["question"], collection, records)
+    state["records"] = records
+    state["ranked"] = retrieval.rerank(state["question"], records, candidates)
     return state
 
 
@@ -102,33 +102,58 @@ def generate_answer(question: str, context: str) -> tuple[bool, str]:
     """발췌(context)만 근거로 질문 하나에 답한다. (answered, answer) 반환.
 
     seed_demo.py도 데모 챗로그의 답변 텍스트를 실제 챗봇과 똑같이 만들기 위해
-    이 함수를 그대로 재사용한다 — 프롬프트가 여기서만 관리되어야 두 군데가
-    따로 놀지 않는다.
+    이 함수를 그대로 재사용한다 — 프롬프트가 한 곳(core/retrieval.py)에서만 관리되어야
+    두 군데가 따로 놀지 않는다.
     """
-    raw_answer = chat_complete(
-        system_prompt=(
-            "너는 신입사원 온보딩을 돕는 사내 챗봇이다. 아래 인수인계서 발췌 내용만 근거로 "
-            "간결하고 정확하게 답변하라. 발췌 내용에 질문에 대한 답이 실제로 없으면, "
-            f'다른 말 없이 정확히 "{NOT_FOUND_SENTINEL}" 라고만 답하라. 추측하거나 지어내지 마라.'
-        ),
-        user_prompt=f"[인수인계서 발췌]\n{context}\n\n[질문]\n{question}",
-    )
+    raw_answer = retrieval.write_answer(question, context)
     if NOT_FOUND_SENTINEL in raw_answer:
         return False, NO_ANSWER_MESSAGE
     return True, raw_answer
 
 
+def _answer_from(state: ChatState) -> None:
+    context = retrieval.with_neighbors(state["records"], state["ranked"][: retrieval.TOP_K])
+    state["context"] = context
+    if not context:  # 검색할 자료가 없으면 LLM을 부르지 않고 모른다고 답한다
+        state["answered"], state["answer"] = False, NO_ANSWER_MESSAGE
+        return
+    text = "\n\n".join(state["records"][i].text for i in context)
+    state["answered"], state["answer"] = generate_answer(state["question"], text)
+
+
 def _node_generate(state: ChatState) -> ChatState:
-    hits = state["search_results"]
-    context = "\n\n".join(h["text"] for h in hits) if hits else ""
-    answered, answer = generate_answer(state["question"], context)
-    state["answered"] = answered
-    state["answer"] = answer
+    _answer_from(state)
+    return state
+
+
+def _node_search_again(state: ChatState) -> ChatState:
+    """읽은 자료에 빠진 것이 있으면 단어 검색을 더해 다시 답한다."""
+    records = state["records"]
+    if len(state["context"]) >= len(records):
+        return state  # 이미 전부 읽었으면 더 찾을 것이 없다
+    query = retrieval.missing_query(state["question"], records, state["context"])
+    if query:
+        state["ranked"] = retrieval.second_search(state["question"], records, state["ranked"], query)
+        _answer_from(state)
+    return state
+
+
+def _source_of(record: retrieval.Record) -> dict:
+    return {"type": record.source, "title": record.file, "chapter_id": record.chapter_id, "text": record.text}
+
+
+def _node_cite(state: ChatState) -> ChatState:
+    cited: list[str] = []
+    if state["answered"]:
+        cited = retrieval.cite(state["question"], state["answer"], state["records"], state["context"])
+    records = [state["records"][i] for i in cited]
+    state["sources"] = [_source_of(r) for r in records]
+    # 리포트의 업무별 신호는 인수인계서 챕터 기준이라, 인용한 첫 인수인계서 챕터를 남긴다.
+    # 추가 자료만 근거인 답은 None이다.
+    state["matched_chapter_id"] = next((r.chapter_id for r in records if r.chapter_id), None)
     # TODO(연동 필요 — 팀원 A): 4-1 요구사항은 "실패 시 챕터 제목 목록 중 LLM이
     # 근접 추정"을 요구하지만, 챕터 제목 목록을 얻으려면 DocumentChapter 조회가
     # 필요함. 지금은 "추정도 어려우면 None" 폴백으로 처리.
-    state["matched_chapter_id"] = hits[0]["chapter_id"] if (answered and hits) else None
-
     state["question_type"] = _classify_question_type(state["question"])
     return state
 
@@ -158,10 +183,14 @@ def _build_graph(db: Session):
     graph = StateGraph(ChatState)
     graph.add_node("search", _node_search)
     graph.add_node("generate", _node_generate)
+    graph.add_node("search_again", _node_search_again)
+    graph.add_node("cite", _node_cite)
     graph.add_node("save", _make_save_node(db))
     graph.set_entry_point("search")
     graph.add_edge("search", "generate")
-    graph.add_edge("generate", "save")
+    graph.add_edge("generate", "search_again")
+    graph.add_edge("search_again", "cite")
+    graph.add_edge("cite", "save")
     graph.add_edge("save", END)
     return graph.compile()
 
@@ -189,9 +218,12 @@ def ask(
             "newcomer_id": payload.newcomer_id,
             "question": payload.question,
             "document_id": document_id,
-            "search_results": [],
+            "records": {},
+            "ranked": [],
+            "context": [],
             "answered": False,
             "answer": "",
+            "sources": [],
             "matched_chapter_id": None,
             "question_type": "fact",
         }
@@ -201,6 +233,7 @@ def ask(
         "answer": result["answer"],
         "source_chapter_id": result["matched_chapter_id"],
         "answered": result["answered"],
+        "sources": result["sources"],
     }
 
 

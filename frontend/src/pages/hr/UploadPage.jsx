@@ -5,6 +5,7 @@ import { HANDOVER_TEMPLATE } from "../../api/handoverTemplate";
 import Button from "../../components/common/Button";
 import ChapterViewer from "../../components/common/ChapterViewer";
 import Field from "../../components/common/Field";
+import MaterialSection from "../../components/hr/MaterialSection";
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024; // 서버와 같은 상한 (guidelines 5-9)
 const ACCEPTED = ".txt,.md";
@@ -370,6 +371,9 @@ function UploadPage() {
           </p>
         )}
       </form>
+
+      <hr style={{ border: 0, borderTop: "1px solid var(--border)", margin: "32px 0" }} />
+      <MaterialSection mentorId={mentor.user_id} documentsVersion={result?.document_id} />
     </>
   );
 }
