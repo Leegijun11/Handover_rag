@@ -35,8 +35,11 @@
 | POST | `/document/upload` | `{mentor_id: str, files: list[<파일>]}` **또는** `{mentor_id: str, chapters: list[{title: str, content: str}]}` + 공통 선택 필드 `label: str` | `{document_id: str, chapters: list[DocumentChapter]}` |
 | GET | `/document/{document_id}/chapters` | - | `list[DocumentChapter]` |
 | GET | `/document?mentor_id=` | - | `list[{document_id: str, label: str, uploaded_at: datetime}]` |
+| POST | `/document/{document_id}/materials` (담당: 조장) | `{source_type: "pr" \| "chat" \| "minutes" \| "doc", files: list[<파일>]}` | `list[{file: str, source_type: str, chunks: int}]` |
+| GET | `/document/{document_id}/materials` (담당: 조장) | - | 위와 같음 |
 
 **설명**
+- `/document/{document_id}/materials`: 인수인계서에 협업 자료(PR·대화·회의록·문서, `.txt`/`.md`)를 덧붙임. 그 문서를 올린 사수만 가능. 같은 ChromaDB 컬렉션에 저장하며 MySQL 챕터에는 넣지 않음. 같은 파일명을 다시 올리면 교체
 - `/document/upload`: 사수가 인수인계서를 등록. 입력 방식은 두 가지
   - **파일 업로드** (`files`, 신설 — 복수 지원): 서버가 파일마다 목차(장-절)를 자동 파싱해서 `DocumentChapter` 생성. **파일을 여러 개 보낼 수 있음** — 인수인계서가 여러 파일로 나뉘어 있는 경우(부서별 별도 파일 등)를 지원하기 위함. 파일을 받은 순서대로 각각 독립적으로 파싱한 뒤 챕터를 이어붙여 **하나의 `document_id`**로 합침 — chapter_id는 파일과 무관하게 매번 새로 발급되므로 파일 간 목차 번호가 겹쳐도 문제없음
   - **직접 입력** (`chapters`): 사수가 화면에서 챕터를 하나씩 작성(제목+본문)해서 이미 확정된 구조로 보냄 — 서버는 자동 파싱 없이 받은 그대로 `DocumentChapter`로 저장 (프론트 "챕터 추가" 폼 UI, 4-2/4-3 브리프 참고)
@@ -51,11 +54,11 @@
 
 | Method | Endpoint | 요청 | 응답 |
 |---|---|---|---|
-| POST | `/chat/ask` | `{newcomer_id: str, question: str}` | `{answer: str, source_chapter_id: str \| None, answered: bool}` |
+| POST | `/chat/ask` | `{newcomer_id: str, question: str}` | `{answer: str, source_chapter_id: str \| None, answered: bool, sources: list[{type: str, title: str \| None, chapter_id: str \| None, text: str}]}` |
 | GET | `/chat/logs?newcomer_id=` | - | `list[ChatLog]` |
 
 **설명**
-- `/chat/ask`: 내부적으로 `newcomer_id`로 Assignment를 조회해 배정된 `document_id`를 먼저 확인 → 그 문서 범위 안에서만 ChromaDB 검색 → 답변 생성. `ChatLog` 저장까지 같이 수행 (별도 저장 API 없음)
+- `/chat/ask`: 내부적으로 `newcomer_id`로 Assignment를 조회해 배정된 `document_id`를 먼저 확인 → 그 문서 범위 안에서만 ChromaDB 검색 → 답변 생성. `ChatLog` 저장까지 같이 수행 (별도 저장 API 없음). 검색은 인수인계서와 추가 자료를 함께 보며 재정렬·다시 찾기·인용 선택을 거침 (`core/retrieval.py`, 자료 전체가 1만 자 이하면 재정렬·다시 찾기 없이 전부 읽음). `source_chapter_id`는 인용한 첫 인수인계서 챕터이고, 추가 자료만 근거면 `None`. `sources`는 저장하지 않음
 - 배정(Assignment)이 없는 신입이 요청하면 에러 응답 반환 (3-7번 공통 에러 포맷)
 - 답변 실패 시 `answer`에는 "문서에 없는 내용이니 담당자에게 문의하세요" 계열 고정 문구가 담기고, `answered = false`
 - `/chat/logs`: 리포트 생성 모듈이 내부적으로 호출하거나, HR가 원본 로그를 확인하고 싶을 때 사용 (질문 원문 포함 — HR 전용 화면에서만 노출)

@@ -1,0 +1,1087 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "date": "2026-12-01",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v1",
+   "rater": "project owner (single rater)",
+   "agreement": "14/20",
+   "note": "all 6 disagreements: human correct, LLM incorrect (LLM required details the question did not ask). blind=false items had been mentioned in an earlier report.",
+   "items": [
+    {
+     "no": 1,
+     "id": "q010",
+     "answer_sha256": "0322bf81315e118f",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 2,
+     "id": "q040",
+     "answer_sha256": "f2383291dac7b7d6",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 3,
+     "id": "q066",
+     "answer_sha256": "89f6eeab9ca4a64f",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 4,
+     "id": "q096",
+     "answer_sha256": "9454c22aeff06eab",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 5,
+     "id": "q084",
+     "answer_sha256": "e66bf2b5491630c7",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 6,
+     "id": "q103",
+     "answer_sha256": "22a17d3092f9d600",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 7,
+     "id": "q030",
+     "answer_sha256": "f62e9240fcbbcc43",
+     "human": false,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 8,
+     "id": "q074",
+     "answer_sha256": "cb554a721a32dbbd",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 9,
+     "id": "q052",
+     "answer_sha256": "07070a00ac77837f",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 10,
+     "id": "q064",
+     "answer_sha256": "5e513552969e887d",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 11,
+     "id": "q059",
+     "answer_sha256": "f0703a95afbb9eb3",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 12,
+     "id": "q089",
+     "answer_sha256": "42ef52818ff86f04",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 13,
+     "id": "q006",
+     "answer_sha256": "69ab705b193a81f1",
+     "human": false,
+     "llm": false,
+     "blind": false
+    },
+    {
+     "no": 14,
+     "id": "q036",
+     "answer_sha256": "840d077efd929259",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 15,
+     "id": "q007",
+     "answer_sha256": "858d3589fb9693de",
+     "human": false,
+     "llm": false,
+     "blind": false
+    },
+    {
+     "no": 16,
+     "id": "q041",
+     "answer_sha256": "ad76f0b9a4c21c59",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 17,
+     "id": "q013",
+     "answer_sha256": "e0265001688f987c",
+     "human": true,
+     "llm": true,
+     "blind": false
+    },
+    {
+     "no": 18,
+     "id": "q101",
+     "answer_sha256": "8dcde60eee243a73",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 19,
+     "id": "q083",
+     "answer_sha256": "7a48114879b74829",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 20,
+     "id": "q079",
+     "answer_sha256": "aca7fed8d1c6c28a",
+     "human": true,
+     "llm": false,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "date": "2026-12-01",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v2",
+   "rater": "project owner (single rater)",
+   "agreement": "6/6",
+   "note": "answers not seen when v2 was written; two items revised after the rater saw the full text",
+   "items": [
+    {
+     "no": 1,
+     "id": "q008",
+     "answer_sha256": "b65eaafb6fb49b1b",
+     "human": false,
+     "llm": false,
+     "blind": false
+    },
+    {
+     "no": 2,
+     "id": "q029",
+     "answer_sha256": "bdf52e34f0f9b17e",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 3,
+     "id": "q093",
+     "answer_sha256": "90c6f531ea1c72d5",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "first_human": "ambiguous",
+     "note": "revised after seeing the source post"
+    },
+    {
+     "no": 4,
+     "id": "q035",
+     "answer_sha256": "4b9bcdbd2b5b564b",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "first_human": false,
+     "note": "first mark came from the summary table that abbreviated the chatbot answer; revised after seeing the full answer"
+    },
+    {
+     "no": 5,
+     "id": "q025",
+     "answer_sha256": "1325400b7ce943eb",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 6,
+     "id": "q048",
+     "answer_sha256": "78abd59bf6083c4c",
+     "human": true,
+     "llm": true,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "date": "2026-12-01",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v2",
+   "rater": "project owner (single rater)",
+   "agreement": "24/27",
+   "ambiguous": 7,
+   "note": "final-split answers (B0, H3), one per question, q102 excluded (gold defect). LLM verdicts were kept in a separate file. The rater read Korean translations added by an AI assistant that had earlier seen some verdicts. 'ambiguous' was offered on the sheet before judging and is excluded from agreement.",
+   "items": [
+    {
+     "no": 1,
+     "id": "q012",
+     "answer_sha256": "3d5499249a9b401d",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 2,
+     "id": "q031",
+     "answer_sha256": "6fae4134e63c952d",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 3,
+     "id": "q047",
+     "answer_sha256": "25fd6383bb68f66b",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 4,
+     "id": "q099",
+     "answer_sha256": "e32ad2e92d7291f8",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 5,
+     "id": "q076",
+     "answer_sha256": "b9ea15484f9704e1",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 6,
+     "id": "q011",
+     "answer_sha256": "706c0edc1fed4488",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 7,
+     "id": "q021",
+     "answer_sha256": "bd76a6a59369b067",
+     "human": false,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 8,
+     "id": "q071",
+     "answer_sha256": "a8c2cb89ba631f2d",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 9,
+     "id": "q072",
+     "answer_sha256": "72ed9ecaa61042dc",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 10,
+     "id": "q063",
+     "answer_sha256": "ee735306adaa0489",
+     "human": null,
+     "llm": false,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 11,
+     "id": "q039",
+     "answer_sha256": "bfe10d2d4cd54732",
+     "human": null,
+     "llm": false,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 12,
+     "id": "q065",
+     "answer_sha256": "4c691576af5bf12b",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 13,
+     "id": "q087",
+     "answer_sha256": "2ec013cde04dae6e",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 14,
+     "id": "q046",
+     "answer_sha256": "45cafeee38deaa4a",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 15,
+     "id": "q068",
+     "answer_sha256": "81559b195b53e5fe",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 16,
+     "id": "q043",
+     "answer_sha256": "abbedf98d9c3de12",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 17,
+     "id": "q022",
+     "answer_sha256": "baac6d583a4d364f",
+     "human": false,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 18,
+     "id": "q001",
+     "answer_sha256": "83b6b33a38b6f8de",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 19,
+     "id": "q009",
+     "answer_sha256": "afc5fc599c45f0de",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 20,
+     "id": "q104",
+     "answer_sha256": "194f6ed4498dda64",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 21,
+     "id": "q027",
+     "answer_sha256": "fcec0a416e00f917",
+     "human": null,
+     "llm": false,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 22,
+     "id": "q094",
+     "answer_sha256": "30feb28b39e8e715",
+     "human": false,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 23,
+     "id": "q097",
+     "answer_sha256": "91232f7bf4eb7e28",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 24,
+     "id": "q088",
+     "answer_sha256": "2d182424ac3d1280",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 25,
+     "id": "q081",
+     "answer_sha256": "bd7564aea3ec70cf",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 26,
+     "id": "q100",
+     "answer_sha256": "83adca7b2b2be9f6",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 27,
+     "id": "q082",
+     "answer_sha256": "86fe4e7404e1c17d",
+     "human": null,
+     "llm": true,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 28,
+     "id": "q018",
+     "answer_sha256": "daed8bc9f6663046",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 29,
+     "id": "q014",
+     "answer_sha256": "453d80e4869ead2e",
+     "human": null,
+     "llm": false,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 30,
+     "id": "q017",
+     "answer_sha256": "3913f09d75e7d660",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 31,
+     "id": "q042",
+     "answer_sha256": "d43c1f9d6706fe37",
+     "human": null,
+     "llm": false,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 32,
+     "id": "q038",
+     "answer_sha256": "e51966232d0a2f5b",
+     "human": false,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 33,
+     "id": "q044",
+     "answer_sha256": "acd67f0ed164b6d4",
+     "human": null,
+     "llm": false,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 34,
+     "id": "q034",
+     "answer_sha256": "a858a8db6cbc2e74",
+     "human": true,
+     "llm": true,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "date": "2026-12-01",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v2",
+   "rater": "project owner (single rater)",
+   "agreement": "5/5",
+   "ambiguous": 2,
+   "note": "7 more final-split answers because fewer than 40 had a decisive verdict. Same conditions as round 3 (separate verdict file, AI translations).",
+   "items": [
+    {
+     "no": 1,
+     "id": "q005",
+     "answer_sha256": "d186febc2252e21f",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 2,
+     "id": "q032",
+     "answer_sha256": "a24745813f45e7f2",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 3,
+     "id": "q073",
+     "answer_sha256": "8fe42db2fb89a446",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 4,
+     "id": "q090",
+     "answer_sha256": "630f39d04315455f",
+     "human": null,
+     "llm": false,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 5,
+     "id": "q098",
+     "answer_sha256": "50edb5a810cdba89",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 6,
+     "id": "q024",
+     "answer_sha256": "85ec0038858e260a",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 7,
+     "id": "q045",
+     "answer_sha256": "6f302172c6c56e7d",
+     "human": null,
+     "llm": false,
+     "blind": true,
+     "first_human": "ambiguous"
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "date": "2026-12-01",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v2",
+   "rater": "project owner (single rater)",
+   "agreement": "2/3",
+   "ambiguous": 0,
+   "note": "shown in chat with full chatbot answers and AI translations. The assistant's reply format example may have anchored the first reply; the rater was asked to judge all three again.",
+   "items": [
+    {
+     "no": 1,
+     "id": "q015",
+     "answer_sha256": "2cd5437e7c160bd6",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 2,
+     "id": "q019",
+     "answer_sha256": "d81d7949780858c1",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 3,
+     "id": "q033",
+     "answer_sha256": "ffc54cf64add600b",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "first_human": false,
+     "note": "first reply repeated the example wording given by the assistant ('1 correct, 2 correct, 3 wrong'); changed to correct when asked to judge again"
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "date": "2026-12-02",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v2",
+   "answer_config": "K1 (gpt-6.1-terra), dev2",
+   "rater": "project owner (single rater)",
+   "agreement": "19/21",
+   "ambiguous": 4,
+   "note": "PROTOCOL_v2 K1 check. The rater kept the first marks after being offered a source fact sheet. LLM verdicts were in a separate file. The rater read AI translations and already knew K1 had scored higher.",
+   "items": [
+    {
+     "no": 1,
+     "id": "q017",
+     "answer_sha256": "4446ab33dd77863a",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 2,
+     "id": "q044",
+     "answer_sha256": "1f7edb3782929841",
+     "human": false,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 3,
+     "id": "q078",
+     "answer_sha256": "4bdbbabf200deac4",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 4,
+     "id": "q079",
+     "answer_sha256": "1f176d938ef7cb45",
+     "human": null,
+     "llm": true,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 5,
+     "id": "q096",
+     "answer_sha256": "3a0604ac70b926c0",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 6,
+     "id": "q015",
+     "answer_sha256": "f7a4e69d8a22c878",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 7,
+     "id": "q030",
+     "answer_sha256": "f0a2e4befed2e6c0",
+     "human": null,
+     "llm": false,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 8,
+     "id": "q090",
+     "answer_sha256": "a2f237a822a33ec0",
+     "human": null,
+     "llm": true,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 9,
+     "id": "q093",
+     "answer_sha256": "4950ebcbd59e3fdf",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 10,
+     "id": "q085",
+     "answer_sha256": "c6acb4b6059ee195",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 11,
+     "id": "q066",
+     "answer_sha256": "c38db17d104ab271",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 12,
+     "id": "q087",
+     "answer_sha256": "f32abfb3d9df81ec",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 13,
+     "id": "q084",
+     "answer_sha256": "81067cb29b9425f7",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 14,
+     "id": "q076",
+     "answer_sha256": "fa0da739e2547feb",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 15,
+     "id": "q089",
+     "answer_sha256": "d83ea24d134555a5",
+     "human": false,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 16,
+     "id": "q069",
+     "answer_sha256": "fbcf0aa05e24a4a4",
+     "human": null,
+     "llm": false,
+     "blind": true,
+     "first_human": "ambiguous"
+    },
+    {
+     "no": 17,
+     "id": "q032",
+     "answer_sha256": "d828e95ca9f379f0",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 18,
+     "id": "q002",
+     "answer_sha256": "15b71be2d42d8397",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 19,
+     "id": "q012",
+     "answer_sha256": "5d3c59d32cbe8cb3",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 20,
+     "id": "q016",
+     "answer_sha256": "4482a314516d19ee",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 21,
+     "id": "q040",
+     "answer_sha256": "66f340c58ded58fc",
+     "human": true,
+     "llm": false,
+     "blind": true
+    },
+    {
+     "no": 22,
+     "id": "q014",
+     "answer_sha256": "13b69314b6d44339",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 23,
+     "id": "q070",
+     "answer_sha256": "4e6bf8bdda6cfcaa",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 24,
+     "id": "q003",
+     "answer_sha256": "7d9e54257db893fd",
+     "human": true,
+     "llm": true,
+     "blind": true
+    },
+    {
+     "no": 25,
+     "id": "q099",
+     "answer_sha256": "00286cd558544168",
+     "human": true,
+     "llm": true,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "date": "2026-12-03",
+   "judge_model": "gpt-6-luna",
+   "instruction": "v2",
+   "answer_config": "random test2 answers from H3 and K3",
+   "rater": "project owner (single rater)",
+   "agreement": "16/19",
+   "ambiguous": 1,
+   "note": "PROTOCOL_v2 chapter 6 test2 check. Below 90%. First marks are final (recorded before the LLM verdicts were shown). The configuration of each answer was hidden. The rater read AI translations.",
+   "items": [
+    {
+     "no": 1,
+     "id": "t021",
+     "answer_sha256": "028b3520f357a47c",
+     "human": true,
+     "llm": false,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 2,
+     "id": "t046",
+     "answer_sha256": "913440489726202c",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 3,
+     "id": "t071",
+     "answer_sha256": "f384bb718651d6f8",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 4,
+     "id": "t072",
+     "answer_sha256": "9bf74d56b65abebe",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 5,
+     "id": "t018",
+     "answer_sha256": "67f1eea2419cc80c",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 6,
+     "id": "t034",
+     "answer_sha256": "2c0f5aacb48fdd9c",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 7,
+     "id": "t084",
+     "answer_sha256": "fb3a56a0da39502a",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 8,
+     "id": "t078",
+     "answer_sha256": "0aa08f1270aca602",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 9,
+     "id": "t060",
+     "answer_sha256": "b7b2d70f76527218",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 10,
+     "id": "t080",
+     "answer_sha256": "055b160ebc416da5",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 11,
+     "id": "t077",
+     "answer_sha256": "d628458a5c2997ad",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 12,
+     "id": "t069",
+     "answer_sha256": "c888b3b3f9e53f01",
+     "human": null,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 13,
+     "id": "t063",
+     "answer_sha256": "424b812d32578bc0",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 14,
+     "id": "t036",
+     "answer_sha256": "8f77ae98130ce5c4",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 15,
+     "id": "t002",
+     "answer_sha256": "3648d291ba982357",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 16,
+     "id": "t015",
+     "answer_sha256": "1ca4b5483fa682b6",
+     "human": true,
+     "llm": false,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 17,
+     "id": "t020",
+     "answer_sha256": "02178dcfdb8b1863",
+     "human": true,
+     "llm": false,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 18,
+     "id": "t042",
+     "answer_sha256": "8f692979169871ab",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    },
+    {
+     "no": 19,
+     "id": "t017",
+     "answer_sha256": "3f57cfd837a5bfeb",
+     "human": false,
+     "llm": false,
+     "blind": true,
+     "from": [
+      "H3"
+     ]
+    },
+    {
+     "no": 20,
+     "id": "t064",
+     "answer_sha256": "451a6188ec997c49",
+     "human": true,
+     "llm": true,
+     "blind": true,
+     "from": [
+      "K3"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,64 +1,85 @@
 # -*- coding: utf-8 -*-
-"""routers/chat.py의 _node_generate 테스트 — mock으로 OpenAI 호출을 떼어냄 (guidelines 5-10).
+"""답변·다시 찾기·인용 노드 테스트 — LLM 호출은 가짜로 바꾼다 (guidelines 5-10).
 
-지금까지의 테스트와 다른 점: _node_generate는 내부에서 실제 OpenAI를 부르는
-chat_complete()를 쓰기 때문에 순수 함수가 아니다. 그래서 chat_complete을
-"가짜"로 바꿔치기(mock)해서, "LLM이 이런 걸 돌려줬을 때 answered/answer/
-matched_chapter_id를 올바르게 채우는가"라는 판단 로직만 떼어내서 검증한다.
-
-중요한 mock 규칙 — "정의된 곳"이 아니라 "쓰이는 곳"을 패치한다:
-  core/llm.py에 정의된 chat_complete을 patch("core.llm.chat_complete", ...)로
-  바꾸면 안 통한다. routers/chat.py가 `from core.llm import chat_complete`로
-  이미 자기 모듈 이름공간에 이름을 복사해와서 쓰고 있으므로, 실제로 바꿔야
-  하는 건 "routers.chat.chat_complete"다.
-
-_node_generate는 답변 생성 + 질문 유형 분류(_classify_question_type)까지
-안에서 두 번 chat_complete를 부른다. 아래 가짜 함수는 어떤 프롬프트로
-불렸든 항상 같은 값을 돌려주는 제일 단순한 형태라 — 두 번째 호출(분류)의
-결과가 fact/procedure/judgment/advanced 중 하나가 아니게 되지만, 코드 쪽에
-이미 "모르면 fact로 폴백" 처리가 있어서 에러 없이 넘어간다.
+mock 규칙은 "정의된 곳"이 아니라 "쓰이는 곳"을 패치하는 것: 노드가 부르는 이름은
+core.retrieval.write_answer / missing_query / cite 이다.
 """
 
-from routers.chat import NO_ANSWER_MESSAGE, NOT_FOUND_SENTINEL, _node_generate
+from core import retrieval
+from routers.chat import (
+    NO_ANSWER_MESSAGE,
+    NOT_FOUND_SENTINEL,
+    _node_cite,
+    _node_generate,
+    _node_search_again,
+)
+
+
+def record(record_id, source="handover", chapter_id=None, file=None, order=0):
+    return retrieval.Record(record_id, f"본문 {record_id}", source, chapter_id, file, f"{source}:{record_id}", order)
+
+
+def state_with(*records):
+    return {
+        "question": "정산은 언제 하나요?",
+        "records": {r.record_id: r for r in records},
+        "ranked": [r.record_id for r in records],
+    }
 
 
 def test_marks_unanswered_when_llm_says_not_found(monkeypatch):
-    monkeypatch.setattr("routers.chat.chat_complete", lambda **kwargs: NOT_FOUND_SENTINEL)
+    monkeypatch.setattr("core.retrieval.write_answer", lambda q, c: NOT_FOUND_SENTINEL)
+    monkeypatch.setattr("routers.chat.chat_complete", lambda **kwargs: "fact")
 
-    state = {
-        "question": "회사 주차장은 어디예요?",
-        "search_results": [{"text": "발췌 내용", "chapter_id": "ch-1", "distance": 0.9}],
-    }
+    state = _node_cite(_node_generate(state_with(record("a", chapter_id="ch-1"))))
 
-    result = _node_generate(state)
-
-    assert result["answered"] is False
-    assert result["answer"] == NO_ANSWER_MESSAGE
-    assert result["matched_chapter_id"] is None
+    assert state["answered"] is False
+    assert state["answer"] == NO_ANSWER_MESSAGE
+    assert state["sources"] == []
+    assert state["matched_chapter_id"] is None  # 검색된 챕터를 거짓 출처로 남기지 않는다
 
 
-def test_marks_answered_when_llm_gives_real_answer(monkeypatch):
-    monkeypatch.setattr("routers.chat.chat_complete", lambda **kwargs: "정산은 매주 월요일에 진행합니다.")
+def test_cited_handover_chapter_is_kept_for_the_report(monkeypatch):
+    monkeypatch.setattr("core.retrieval.write_answer", lambda q, c: "매주 월요일입니다.")
+    monkeypatch.setattr("core.retrieval.cite", lambda q, a, records, context: ["p", "a"])
+    monkeypatch.setattr("routers.chat.chat_complete", lambda **kwargs: "fact")
 
-    state = {
-        "question": "정산은 언제 하나요?",
-        "search_results": [{"text": "발췌 내용", "chapter_id": "ch-1", "distance": 0.3}],
-    }
+    state = _node_cite(
+        _node_generate(state_with(record("a", chapter_id="ch-1"), record("p", source="pr", file="pr.md")))
+    )
 
-    result = _node_generate(state)
-
-    assert result["answered"] is True
-    assert result["answer"] == "정산은 매주 월요일에 진행합니다."
-    assert result["matched_chapter_id"] == "ch-1"
+    assert [s["type"] for s in state["sources"]] == ["pr", "handover"]
+    assert state["matched_chapter_id"] == "ch-1"
 
 
-def test_no_matched_chapter_when_there_were_no_search_results(monkeypatch):
-    # 검색 결과가 아예 없으면(예: ChromaDB에 이 문서 데이터가 없음) 답변이 성공해도
-    # 출처로 삼을 chapter_id 자체가 없어야 한다.
-    monkeypatch.setattr("routers.chat.chat_complete", lambda **kwargs: "일반적인 답변입니다.")
+def test_search_again_is_skipped_when_everything_was_read(monkeypatch):
+    def fail(*args):
+        raise AssertionError("부르면 안 된다")
 
-    state = {"question": "아무 질문", "search_results": []}
-    result = _node_generate(state)
+    monkeypatch.setattr("core.retrieval.write_answer", lambda q, c: "답")
+    monkeypatch.setattr("core.retrieval.missing_query", fail)
 
-    assert result["answered"] is True
-    assert result["matched_chapter_id"] is None
+    state = _node_search_again(_node_generate(state_with(record("a"))))
+
+    assert state["answer"] == "답"
+
+
+def test_small_collection_is_read_whole_in_search_order(monkeypatch):
+    monkeypatch.setattr("core.retrieval.write_answer", lambda q, c: "답")
+
+    state = _node_generate(state_with(*(record(i) for i in "dcbae")))
+
+    assert state["context"] == ["d", "c", "b", "a", "e"]
+
+
+def test_search_again_answers_once_more_with_the_new_record(monkeypatch):
+    answers = iter([NOT_FOUND_SENTINEL, "배포는 금요일입니다."])
+    monkeypatch.setattr("core.retrieval.write_answer", lambda q, c: next(answers))
+    monkeypatch.setattr("core.retrieval.missing_query", lambda q, records, context: "배포 요일")
+    monkeypatch.setattr("core.retrieval.second_search", lambda q, records, ranked, query: ["d", "a", "b", "c"])
+    monkeypatch.setattr("core.retrieval.READ_ALL_MAX_CHARS", 0)  # 자료가 많은 경우
+
+    state = _node_search_again(_node_generate(state_with(*(record(i) for i in "abcd"))))
+
+    assert state["answered"] is True
+    assert state["context"][0] == "d"

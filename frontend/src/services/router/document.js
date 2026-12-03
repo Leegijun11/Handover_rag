@@ -45,3 +45,15 @@ export function getChapters(documentId) {
 export function listMyDocuments(mentorId) {
   return apiClient.get("/document", { params: { mentor_id: mentorId } });
 }
+
+// 추가 협업 자료 (routers/material.py)
+export function uploadMaterials(documentId, sourceType, files) {
+  const formData = new FormData();
+  formData.append("source_type", sourceType);
+  files.forEach((file) => formData.append("files", file));
+  return apiClient.post(`/document/${documentId}/materials`, formData);
+}
+
+export function listMaterials(documentId) {
+  return apiClient.get(`/document/${documentId}/materials`);
+}

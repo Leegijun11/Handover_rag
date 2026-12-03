@@ -23,6 +23,7 @@ from routers.chat import router as chat_router  # noqa: E402
 from routers.checklist import router as checklist_router  # noqa: E402
 from routers.checklist_draft import router as checklist_draft_router  # noqa: E402
 from routers.document import router as document_router  # noqa: E402
+from routers.material import router as material_router  # noqa: E402
 from routers.report import router as report_router  # noqa: E402
 from routers.user import router as user_router  # noqa: E402
 
@@ -79,6 +80,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
 app.include_router(user_router)
 app.include_router(assignment_router)
 app.include_router(document_router)
+app.include_router(material_router)
 app.include_router(checklist_router)
 app.include_router(checklist_draft_router)
 app.include_router(chat_router)

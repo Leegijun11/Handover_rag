@@ -1,0 +1,41 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "date": "2026-12-01",
+   "seed": 2026,
+   "checker": "project owner (single checker)",
+   "checked": 25,
+   "errors": 0,
+   "result": "all correct (reported in chat)",
+   "method": "The sheet showed each question and reference answer with Korean translations, key source sentences selected and translated by the AI that wrote the questions, and the full source text (collapsed).",
+   "ids": [
+    "t016",
+    "t041",
+    "t065",
+    "t066",
+    "t083",
+    "t014",
+    "t029",
+    "t077",
+    "t080",
+    "t072",
+    "t054",
+    "t074",
+    "t071",
+    "t063",
+    "t076",
+    "t057",
+    "t031",
+    "t001",
+    "t079",
+    "t011",
+    "t015",
+    "t037",
+    "t013",
+    "t058",
+    "t002"
+   ]
+  }
+ ]
+}
