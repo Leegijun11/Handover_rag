@@ -3,6 +3,7 @@
 핵심 흐름 (LangGraph 그래프, 검색 방식은 core/retrieval.py):
   1. 조회: newcomer_id로 Assignment 조회 -> document_id 확정 (Assignment 없으면 404)
   2. 검색: 그 document_id의 인수인계서와 추가 협업 자료에서 벡터 검색 -> LLM 재정렬
+     (자료 전체가 작으면 재정렬과 4를 건너뛰고 검색 순위대로 전부 읽는다)
   3. 생성: 상위 자료와 앞뒤 레코드를 읽고, 답변이 가능한지까지 LLM이 판단해서 생성
   4. 다시 찾기: 읽은 자료에 빠진 것이 있으면 단어 검색을 더해 다시 답변
   5. 인용: 답을 뒷받침하는 자료만 출처로 고른다 (답이 없으면 answered=False + 고정 문구
@@ -94,7 +95,9 @@ def _node_search(state: ChatState) -> ChatState:
     records = retrieval.load_records(collection)
     candidates = retrieval.vector_candidates(state["question"], collection, records)
     state["records"] = records
-    state["ranked"] = retrieval.rerank(state["question"], records, candidates)
+    state["ranked"] = (
+        candidates if retrieval.fits_all(records) else retrieval.rerank(state["question"], records, candidates)
+    )
     return state
 
 
@@ -112,7 +115,11 @@ def generate_answer(question: str, context: str) -> tuple[bool, str]:
 
 
 def _answer_from(state: ChatState) -> None:
-    context = retrieval.with_neighbors(state["records"], state["ranked"][: retrieval.TOP_K])
+    if retrieval.fits_all(state["records"]):
+        # 검색 순위대로 둬야 인용한 첫 자료(업무 신호에 남는 챕터)가 가장 관련 있는 자료가 된다.
+        context = state["ranked"]
+    else:
+        context = retrieval.with_neighbors(state["records"], state["ranked"][: retrieval.TOP_K])
     state["context"] = context
     if not context:  # 검색할 자료가 없으면 LLM을 부르지 않고 모른다고 답한다
         state["answered"], state["answer"] = False, NO_ANSWER_MESSAGE

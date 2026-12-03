@@ -64,11 +64,20 @@ def test_search_again_is_skipped_when_everything_was_read(monkeypatch):
     assert state["answer"] == "답"
 
 
+def test_small_collection_is_read_whole_in_search_order(monkeypatch):
+    monkeypatch.setattr("core.retrieval.write_answer", lambda q, c: "답")
+
+    state = _node_generate(state_with(*(record(i) for i in "dcbae")))
+
+    assert state["context"] == ["d", "c", "b", "a", "e"]
+
+
 def test_search_again_answers_once_more_with_the_new_record(monkeypatch):
     answers = iter([NOT_FOUND_SENTINEL, "배포는 금요일입니다."])
     monkeypatch.setattr("core.retrieval.write_answer", lambda q, c: next(answers))
     monkeypatch.setattr("core.retrieval.missing_query", lambda q, records, context: "배포 요일")
     monkeypatch.setattr("core.retrieval.second_search", lambda q, records, ranked, query: ["d", "a", "b", "c"])
+    monkeypatch.setattr("core.retrieval.READ_ALL_MAX_CHARS", 0)  # 자료가 많은 경우
 
     state = _node_search_again(_node_generate(state_with(*(record(i) for i in "abcd"))))
 

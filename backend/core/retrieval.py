@@ -4,9 +4,11 @@
   -> 읽은 자료에 빠진 것이 있으면 검색어를 단어 검색(BM25)해 다시 답변
   -> 답을 뒷받침하는 자료만 인용
 
+자료 전체가 작으면(fits_all) 재정렬과 두 번째 검색 없이 검색 순위대로 전부 읽는다. 응답 시간 때문이다.
+
 값과 지시문은 eval/run/config.py와 같다. 서비스에 맞추며 다른 점:
+  - 위의 "전부 읽기"는 평가에 없던 서비스용 지름길이다.
   - 단어 검색: 평가 자료는 영어였다. 한글은 조사 때문에 낱말이 안 맞아서 두 글자 조각으로 나눈다.
-  - 읽을 자료가 전부 이미 들어 있으면 재정렬과 두 번째 검색을 건너뛴다 (결과가 같고 호출만 준다).
   - 재정렬·확인·인용 호출이 실패해도 답변은 하도록 기본값으로 넘어간다.
 """
 
@@ -28,6 +30,7 @@ TOP_K = 3
 NEIGHBOR_WINDOW = 2
 KEEP_FIRST = 10  # 두 번째 검색 때 첫 순위에서 남기는 수
 RERANK_MAX_CHARS = 1200
+READ_ALL_MAX_CHARS = 10_000  # 전체가 이 글자 수 이하이고 CANDIDATES개 이하면 전부 읽는다
 
 ANSWER_SYSTEM = (
     "너는 신입사원 온보딩을 돕는 사내 챗봇이다. 아래 사내 자료 발췌 내용만 근거로 "
@@ -87,6 +90,11 @@ def load_records(collection) -> dict[str, Record]:
             record_id, text, source, meta.get("chapter_id"), meta.get("file"), group, meta.get("order", position)
         )
     return records
+
+
+def fits_all(records: dict[str, Record]) -> bool:
+    """고르지 않고 전부 읽어도 될 만큼 작은가. 벡터 검색이 전부를 순위로 돌려주는 개수여야 한다."""
+    return len(records) <= CANDIDATES and sum(len(r.text) for r in records.values()) <= READ_ALL_MAX_CHARS
 
 
 def _listing(records: dict[str, Record], ids: list[str], limit: int | None = None) -> str:

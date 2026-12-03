@@ -58,7 +58,7 @@
 | GET | `/chat/logs?newcomer_id=` | - | `list[ChatLog]` |
 
 **설명**
-- `/chat/ask`: 내부적으로 `newcomer_id`로 Assignment를 조회해 배정된 `document_id`를 먼저 확인 → 그 문서 범위 안에서만 ChromaDB 검색 → 답변 생성. `ChatLog` 저장까지 같이 수행 (별도 저장 API 없음). 검색은 인수인계서와 추가 자료를 함께 보며 재정렬·다시 찾기·인용 선택을 거침 (`core/retrieval.py`). `source_chapter_id`는 인용한 첫 인수인계서 챕터이고, 추가 자료만 근거면 `None`. `sources`는 저장하지 않음
+- `/chat/ask`: 내부적으로 `newcomer_id`로 Assignment를 조회해 배정된 `document_id`를 먼저 확인 → 그 문서 범위 안에서만 ChromaDB 검색 → 답변 생성. `ChatLog` 저장까지 같이 수행 (별도 저장 API 없음). 검색은 인수인계서와 추가 자료를 함께 보며 재정렬·다시 찾기·인용 선택을 거침 (`core/retrieval.py`, 자료 전체가 1만 자 이하면 재정렬·다시 찾기 없이 전부 읽음). `source_chapter_id`는 인용한 첫 인수인계서 챕터이고, 추가 자료만 근거면 `None`. `sources`는 저장하지 않음
 - 배정(Assignment)이 없는 신입이 요청하면 에러 응답 반환 (3-7번 공통 에러 포맷)
 - 답변 실패 시 `answer`에는 "문서에 없는 내용이니 담당자에게 문의하세요" 계열 고정 문구가 담기고, `answered = false`
 - `/chat/logs`: 리포트 생성 모듈이 내부적으로 호출하거나, HR가 원본 로그를 확인하고 싶을 때 사용 (질문 원문 포함 — HR 전용 화면에서만 노출)

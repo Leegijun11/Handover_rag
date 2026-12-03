@@ -37,7 +37,7 @@ def test_handover_and_material_chunks_become_records(monkeypatch):
 
     result = _node_search({"document_id": "doc-1", "question": "정산은 언제 하나요?"})
 
-    assert result["ranked"] == ["a", "b"]  # 3개 이하라 재정렬 호출 없음
+    assert result["ranked"] == ["a", "b"]  # 자료가 작아 재정렬 호출 없음
     assert result["records"]["a"].source == "handover"
     assert result["records"]["a"].chapter_id == "ch-1"
     assert result["records"]["b"].source == "pr"
@@ -51,6 +51,15 @@ def test_empty_collection_yields_nothing(monkeypatch):
 
     assert result["records"] == {}
     assert result["ranked"] == []
+
+
+def test_large_collection_is_not_read_whole():
+    many = [(str(n), "짧은 글", None) for n in range(retrieval.CANDIDATES + 1)]
+    long = [("a", "가" * (retrieval.READ_ALL_MAX_CHARS + 1), None)]
+
+    assert retrieval.fits_all(records_of(many[:-1])) is True
+    assert retrieval.fits_all(records_of(many)) is False
+    assert retrieval.fits_all(records_of(long)) is False
 
 
 def test_neighbors_stay_inside_the_same_file_in_order():
